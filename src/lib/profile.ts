@@ -10,4 +10,10 @@ export const PROFILE = {
 };
 
 export const hireHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(PROFILE.hireSubject)}`;
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+/** Canonical site URL for share previews: explicit setting, then Vercel's production domain. */
+export function siteUrl(env: Record<string, string | undefined> = process.env): string {
+  if (env.NEXT_PUBLIC_SITE_URL) return env.NEXT_PUBLIC_SITE_URL;
+  if (env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return 'http://localhost:3000';
+}
+export const SITE_URL = siteUrl();

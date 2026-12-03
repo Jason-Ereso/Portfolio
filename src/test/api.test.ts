@@ -7,10 +7,9 @@ vi.mock('@/lib/reels', () => ({
 }));
 const db = vi.hoisted(() => ({
   listComments: vi.fn(async () => []),
-  addComment: vi.fn(async (c: { author: string; isAnon: boolean; body: string }) => ({ id: 1, author: c.author, isAnon: c.isAnon, body: c.body, createdAt: '2026-12-04T00:00:00Z' })),
-  recentCommentCount: vi.fn(async () => 0),
+  addComment: vi.fn(async (c: { author: string; isAnon: boolean; body: string }): Promise<unknown> => ({ id: 1, author: c.author, isAnon: c.isAnon, body: c.body, createdAt: '2026-12-04T00:00:00Z' })),
   recentLikeCount: vi.fn(async () => 0),
-  toggleLike: vi.fn(async () => ({ liked: true, count: 1 })),
+  setLike: vi.fn(async (_s: string, _v: string, liked: boolean) => ({ liked, count: liked ? 1 : 0 })),
   getStats: vi.fn(async () => ({})),
   listAllComments: vi.fn(async () => []),
   setHidden: vi.fn(async () => {}),
@@ -23,6 +22,7 @@ import * as like from '@/app/api/reels/[slug]/like/route';
 import * as admin from '@/app/api/admin/comments/route';
 
 const ctx = (slug: string) => ({ params: Promise.resolve({ slug }) });
+const VID = 'vid=33333333-3333-4333-8333-333333333333';
 const post = (url: string, body: unknown, headers: Record<string, string> = {}) =>
   new NextRequest(`http://localhost${url}`, { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json', ...headers } });
 
@@ -50,11 +50,31 @@ describe('POST comments', () => {
     const res = await comments.POST(post('/api/reels/known/comments', { name: 'Gago', body: 'nice' }), ctx('known'));
     expect(res.status).toBe(400);
   });
-  it('429 once 5 comments were posted in the window', async () => {
-    db.recentCommentCount.mockResolvedValueOnce(5);
+  it('429 when the atomic insert refuses (5 in 10 minutes)', async () => {
+    db.addComment.mockResolvedValueOnce(null);
     const res = await comments.POST(post('/api/reels/known/comments', { body: 'nice' }), ctx('known'));
     expect(res.status).toBe(429);
-    expect(db.recentCommentCount).toHaveBeenCalledWith(expect.any(String), 10);
+    expect(db.addComment).toHaveBeenCalledWith(expect.objectContaining({ limit: 5, windowMinutes: 10 }));
+  });
+  it('I4: 415 for non-JSON bodies (cross-site form posts)', async () => {
+    const req = new NextRequest('http://localhost/api/reels/known/comments', { method: 'POST', body: JSON.stringify({ body: 'hi' }), headers: { 'content-type': 'text/plain' } });
+    expect((await comments.POST(req, ctx('known'))).status).toBe(415);
+  });
+  it('I4: 403 for a foreign Origin', async () => {
+    const res = await comments.POST(post('/api/reels/known/comments', { body: 'hi' }, { origin: 'https://evil.example' }), ctx('known'));
+    expect(res.status).toBe(403);
+  });
+  it('allows same-origin requests', async () => {
+    const res = await comments.POST(post('/api/reels/known/comments', { body: 'hi' }, { origin: 'http://localhost' }), ctx('known'));
+    expect(res.status).toBe(201);
+  });
+  it('400 reserved name', async () => {
+    const res = await comments.POST(post('/api/reels/known/comments', { name: 'jasonereso', body: 'hi' }), ctx('known'));
+    expect(await res.json()).toEqual({ error: 'name_reserved' });
+  });
+  it('400 for a non-integer before cursor', async () => {
+    const res = await comments.GET(new NextRequest('http://localhost/api/reels/known/comments?before=1.5'), ctx('known'));
+    expect(res.status).toBe(400);
   });
   it('assigns an anonymous name and remembers it in a cookie', async () => {
     const res = await comments.POST(post('/api/reels/known/comments', { body: 'clean edit' }), ctx('known'));
@@ -73,24 +93,36 @@ describe('POST comments', () => {
     expect(await res.json()).toMatchObject({ author: 'Maria', isAnon: false });
   });
   it('400 on malformed JSON', async () => {
-    const req = new NextRequest('http://localhost/api/reels/known/comments', { method: 'POST', body: '{nope' });
+    const req = new NextRequest('http://localhost/api/reels/known/comments', { method: 'POST', body: '{nope', headers: { 'content-type': 'application/json' } });
     expect((await comments.POST(req, ctx('known'))).status).toBe(400);
   });
 });
 
 describe('POST like', () => {
-  it('works without cookies and issues a visitor id', async () => {
-    const res = await like.POST(post('/api/reels/known/like', {}), ctx('known'));
+  it('I3: without a visitor cookie it does not write, issues a cookie, and never 500s', async () => {
+    const res = await like.POST(post('/api/reels/known/like', { liked: true }), ctx('known'));
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ liked: true, count: 1 });
+    expect(await res.json()).toEqual({ liked: false, count: null, needsCookie: true });
+    expect(db.setLike).not.toHaveBeenCalled();
     expect(res.cookies.get('vid')?.value).toMatch(/^[0-9a-f-]{36}$/);
   });
+  it('I3: sets the requested state idempotently', async () => {
+    const res = await like.POST(post('/api/reels/known/like', { liked: true }, { cookie: VID }), ctx('known'));
+    expect(await res.json()).toEqual({ liked: true, count: 1 });
+    expect(db.setLike).toHaveBeenCalledWith('known', '33333333-3333-4333-8333-333333333333', true, expect.any(String));
+  });
+  it('400 when liked is not a boolean', async () => {
+    expect((await like.POST(post('/api/reels/known/like', {}, { cookie: VID }), ctx('known'))).status).toBe(400);
+  });
   it('404 for unknown reel', async () => {
-    expect((await like.POST(post('/api/reels/nope/like', {}), ctx('nope'))).status).toBe(404);
+    expect((await like.POST(post('/api/reels/nope/like', { liked: true }, { cookie: VID }), ctx('nope'))).status).toBe(404);
   });
   it('429 past 60 likes a minute', async () => {
     db.recentLikeCount.mockResolvedValueOnce(60);
-    expect((await like.POST(post('/api/reels/known/like', {}), ctx('known'))).status).toBe(429);
+    expect((await like.POST(post('/api/reels/known/like', { liked: true }, { cookie: VID }), ctx('known'))).status).toBe(429);
+  });
+  it('403 for a foreign Origin', async () => {
+    expect((await like.POST(post('/api/reels/known/like', { liked: true }, { cookie: VID, origin: 'https://evil.example' }), ctx('known'))).status).toBe(403);
   });
 });
 

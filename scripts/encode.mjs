@@ -7,6 +7,8 @@ import path from 'node:path';
 const srcDir = process.argv[2];
 if (!srcDir) { console.error('usage: node scripts/encode.mjs <sourceDir>'); process.exit(1); }
 const entries = JSON.parse(readFileSync('content/reels.source.json', 'utf8'));
+// slug -> source file path. Kept out of git: the client folder names include private individuals' names.
+const files = JSON.parse(readFileSync('content/sources.local.json', 'utf8'));
 mkdirSync('media-out', { recursive: true });
 
 const run = (args) => {
@@ -17,7 +19,7 @@ const fresh = (out, src) => existsSync(out) && statSync(out).mtimeMs > statSync(
 
 let total = 0;
 for (const e of entries) {
-  const src = path.join(srcDir, e.file);
+  const src = path.join(srcDir, files[e.slug] ?? '');
   if (!existsSync(src)) { console.error(`MISSING ${e.slug}: ${src}`); process.exitCode = 1; continue; }
   const mp4 = `media-out/${e.slug}.mp4`;
   const jpg = `media-out/${e.slug}.jpg`;

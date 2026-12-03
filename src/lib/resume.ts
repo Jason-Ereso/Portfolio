@@ -1,9 +1,9 @@
 import data from '../../content/resume.creative.json';
 
 export type Resume = typeof data;
-/** Public copy: drops contact entries marked private (phone number). */
+/** Public resume. The phone number lives in content/resume.private.json (gitignored, PDF/DOCX builds only). */
 export function getPublicResume(): Resume {
-  return { ...data, contact: data.contact.filter((c) => !data.private.includes(c)) };
+  return data;
 }
 export const RESUME_FILES = {
   pdf: '/resume/Jason_Ereso_Video_Editor_Resume.pdf',

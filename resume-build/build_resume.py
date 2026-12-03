@@ -1,7 +1,7 @@
 """Build a resume .txt/.docx/.pdf from a JSON file using Microsoft Word (pywin32).
 
 Usage:  python resume-build/build_resume.py content/resume.creative.json public/resume/Jason_Ereso_Video_Editor_Resume --public
-        --public drops contact entries marked private (phone) for the copy served on the website.
+        --public leaves out content/resume.private.json (phone) for the copy served on the website.
 """
 import json
 import os
@@ -12,8 +12,10 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 PUBLIC = "--public" in sys.argv
 DATA = json.load(open(args[0], encoding="utf-8"))
 BASE = os.path.abspath(args[1])
-if PUBLIC:
-    DATA["contact"] = [c for c in DATA["contact"] if c not in DATA.get("private", [])]
+# Private extras (phone) live in a gitignored file next to the data and are left out with --public.
+PRIVATE = os.path.join(os.path.dirname(os.path.abspath(args[0])), "resume.private.json")
+if not PUBLIC and os.path.exists(PRIVATE):
+    DATA["contact"][1:1] = json.load(open(PRIVATE, encoding="utf-8"))["extraContact"]
 
 FONT, BODY, NAME, HEAD, TECH = "Calibri", 10.5, 16, 11.5, 9.5
 MARGIN = 0.6 * 72

@@ -1,8 +1,10 @@
 // Usage:
 //   node scripts/upload.mjs --local          copy media-out/ to public/media and write content/reels.json (dev)
 //   BLOB_READ_WRITE_TOKEN=... node scripts/upload.mjs   upload to Vercel Blob and write content/reels.json
+//   Files are named by content hash, so only new or re-encoded videos are uploaded.
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { blobPath, isCurrent } from './blob-name.mjs';
 
 const local = process.argv.includes('--local');
 const entries = JSON.parse(readFileSync('content/reels.source.json', 'utf8'));
@@ -24,8 +26,7 @@ if (!local) {
 }
 
 const out = [];
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-for (const { file, ...meta } of entries) {
+for (const meta of entries) {
   const mp4 = `media-out/${meta.slug}.mp4`, jpg = `media-out/${meta.slug}.jpg`;
   if (!existsSync(mp4) || !existsSync(jpg)) { console.error(`not encoded yet: ${meta.slug}`); process.exitCode = 1; continue; }
   let src, poster;
@@ -36,10 +37,14 @@ for (const { file, ...meta } of entries) {
   } else {
     const prev = prevBySlug.get(meta.slug);
     const opts = { access: 'public', addRandomSuffix: false, allowOverwrite: true };
-    src = prev?.src?.startsWith('https://') && !process.argv.includes('--force') ? prev.src
-      : (await put(`reels/${meta.slug}.mp4`, readFileSync(mp4), { ...opts, contentType: 'video/mp4' })).url;
-    poster = prev?.poster?.startsWith('https://') && !process.argv.includes('--force') ? prev.poster
-      : (await put(`reels/${meta.slug}.jpg`, readFileSync(jpg), { ...opts, contentType: 'image/jpeg' })).url;
+    const upload = async (file, ext, contentType, current) => {
+      const buf = readFileSync(file);
+      const path = blobPath(meta.slug, ext, buf);
+      if (isCurrent(current, path)) return current; // unchanged since the last upload
+      return (await put(path, buf, { ...opts, contentType })).url;
+    };
+    src = await upload(mp4, 'mp4', 'video/mp4', prev?.src);
+    poster = await upload(jpg, 'jpg', 'image/jpeg', prev?.poster);
   }
   out.push({ ...meta, src, poster, ...probe(mp4) });
   console.log(`ok ${meta.slug}`);

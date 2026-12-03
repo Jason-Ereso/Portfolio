@@ -24,18 +24,23 @@ export async function listComments(slug: string, before?: number): Promise<Comme
   return rows.map(toRow);
 }
 
-export async function addComment(c: { slug: string; author: string; isAnon: boolean; body: string; ipHash: string }): Promise<CommentRow> {
-  const [r] = (await sql()`
+/**
+ * Inserts the comment only if this ip_hash has posted fewer than `limit` comments in the window.
+ * Count and insert are one statement, so parallel requests can't slip past the limit.
+ * Returns null when the limit refused it.
+ */
+export async function addComment(c: {
+  slug: string; author: string; isAnon: boolean; body: string; ipHash: string; limit: number; windowMinutes: number;
+}): Promise<CommentRow | null> {
+  const rows = (await sql()`
+    with lock as (select pg_advisory_xact_lock(hashtext(${c.ipHash})))
     insert into comments (reel_slug, author_name, is_anon, body, ip_hash)
-    values (${c.slug}, ${c.author}, ${c.isAnon}, ${c.body}, ${c.ipHash})
+    select ${c.slug}, ${c.author}, ${c.isAnon}, ${c.body}, ${c.ipHash}
+    from lock
+    where (select count(*) from comments
+           where ip_hash = ${c.ipHash} and created_at > now() - make_interval(mins => ${c.windowMinutes})) < ${c.limit}
     returning id, author_name, is_anon, body, created_at`) as Raw[];
-  return toRow(r);
-}
-
-export async function recentCommentCount(ipHash: string, minutes: number): Promise<number> {
-  const [r] = (await sql()`select count(*)::int as n from comments
-    where ip_hash = ${ipHash} and created_at > now() - make_interval(mins => ${minutes})`) as { n: number }[];
-  return r.n;
+  return rows[0] ? toRow(rows[0]) : null;
 }
 
 export async function recentLikeCount(ipHash: string): Promise<number> {
@@ -44,13 +49,15 @@ export async function recentLikeCount(ipHash: string): Promise<number> {
   return r.n;
 }
 
-export async function toggleLike(slug: string, visitorId: string, ipHash: string): Promise<{ liked: boolean; count: number }> {
-  const removed = (await sql()`delete from likes where reel_slug = ${slug} and visitor_id = ${visitorId} returning 1`) as unknown[];
-  if (removed.length === 0) {
+/** Sets this visitor's like to `liked` (idempotent) and returns the new total. */
+export async function setLike(slug: string, visitorId: string, liked: boolean, ipHash: string): Promise<{ liked: boolean; count: number }> {
+  if (liked) {
     await sql()`insert into likes (reel_slug, visitor_id, ip_hash) values (${slug}, ${visitorId}, ${ipHash}) on conflict do nothing`;
+  } else {
+    await sql()`delete from likes where reel_slug = ${slug} and visitor_id = ${visitorId}`;
   }
   const [r] = (await sql()`select count(*)::int as n from likes where reel_slug = ${slug}`) as { n: number }[];
-  return { liked: removed.length === 0, count: r.n };
+  return { liked, count: r.n };
 }
 
 /** Like/comment counts for every reel. Never throws: the feed must render without a database. */

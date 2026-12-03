@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AvatarView } from '@/components/Avatar';
 import { CommentIcon, HeartIcon, MoreIcon, PlayIcon, SendIcon, SoundOffIcon, SoundOnIcon } from '@/components/icons';
 import { PROFILE, hireHref } from '@/lib/profile';
@@ -16,6 +16,8 @@ type Props = {
   preload: boolean;
   muted: boolean;
   onToggleMute: () => void;
+  /** Called when the browser refused sound and playback fell back to muted. */
+  onForceMute: () => void;
   stats: ReelStats;
   onLike: (only?: 'like') => void;
   onOpen: (kind: 'comments' | 'details' | 'share') => void;
@@ -24,7 +26,7 @@ type Props = {
 const DOUBLE_TAP_MS = 280;
 const HOLD_MS = 220;
 
-export function ReelCard({ index, reel, photo, active, near, preload, muted, onToggleMute, stats, onLike, onOpen }: Props) {
+export function ReelCard({ index, reel, photo, active, near, preload, muted, onToggleMute, onForceMute, stats, onLike, onOpen }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const [progress, setProgress] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -35,25 +37,37 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
   const holdTimer = useRef<number | undefined>(undefined);
   const held = useRef(false);
 
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    if (active) {
-      v.play().catch(() => {});
-    } else {
-      v.pause();
-      v.currentTime = 0;
-    }
-  }, [active]);
-
+  // Declared before the play effect so a reel starts with the current sound setting.
   useEffect(() => {
     if (video.current) video.current.muted = muted;
   }, [muted]);
 
+  // play() can be refused (iOS without a gesture, Low Power Mode). Fall back to muted, then to a Play button.
+  const start = useCallback((v: HTMLVideoElement) => {
+    v.play().catch(() => {
+      if (v.muted) { setPaused(true); return; }
+      v.muted = true;
+      onForceMute();
+      v.play().catch(() => setPaused(true));
+    });
+  }, [onForceMute]);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    if (active) {
+      start(v);
+    } else {
+      v.pause();
+      v.currentTime = 0;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+
   const togglePause = () => {
     const v = video.current;
     if (!v) return;
-    if (v.paused) v.play().catch(() => {}); else v.pause();
+    if (v.paused) start(v); else v.pause();
   };
 
   const onPointerDown = () => {
@@ -63,16 +77,30 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
       video.current?.pause();
     }, HOLD_MS);
   };
-  const onPointerUp = () => {
+  const onPointerUp = (e: React.PointerEvent) => {
     window.clearTimeout(holdTimer.current);
-    if (held.current) video.current?.play().catch(() => {});
+    if (held.current && video.current) start(video.current);
+    if (e.type !== 'pointerup') held.current = false; // cancelled (e.g. by scrolling): no click follows
+  };
+
+  // Sound toggles right inside the gesture (iOS only allows unmuting there); a second tap within
+  // DOUBLE_TAP_MS undoes that toggle and likes instead.
+  const toggleSoundNow = () => {
+    const v = video.current;
+    if (v) {
+      v.muted = !v.muted;
+      if (!v.muted && v.paused) start(v);
+    }
+    onToggleMute();
   };
 
   const onTap = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (held.current) { held.current = false; return; }
+    if (e.detail === 0) return; // keyboard activation handled in onKeyDown
     if (tapTimer.current) {
       window.clearTimeout(tapTimer.current);
       tapTimer.current = undefined;
+      toggleSoundNow(); // undo the first tap's toggle
       const box = e.currentTarget.getBoundingClientRect();
       const id = Date.now();
       setBursts((b) => [...b, { id, x: e.clientX - box.left, y: e.clientY - box.top }]);
@@ -80,13 +108,10 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
       onLike('like');
       return;
     }
-    tapTimer.current = window.setTimeout(() => {
-      tapTimer.current = undefined;
-      if (e.detail === 0) return; // keyboard activation handled in onKeyDown
-      onToggleMute();
-      setFlash(true);
-      window.setTimeout(() => setFlash(false), 600);
-    }, DOUBLE_TAP_MS);
+    toggleSoundNow();
+    setFlash(true);
+    window.setTimeout(() => setFlash(false), 600);
+    tapTimer.current = window.setTimeout(() => { tapTimer.current = undefined; }, DOUBLE_TAP_MS);
   };
 
   const share = async () => {
@@ -122,7 +147,7 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
           aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
           onClick={onTap}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') { e.preventDefault(); onToggleMute(); }
+            if (e.key === 'Enter') { e.preventDefault(); toggleSoundNow(); }
             if (e.key === ' ') { e.preventDefault(); togglePause(); }
           }}
           onPointerDown={onPointerDown}

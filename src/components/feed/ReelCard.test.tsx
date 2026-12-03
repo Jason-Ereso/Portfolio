@@ -10,7 +10,7 @@ const reel = {
 };
 const props = (over = {}) => ({
   index: 0, reel, photo: null, active: false, near: true, preload: true, muted: true,
-  onToggleMute: vi.fn(), stats: { likes: 3, comments: 1, liked: false }, onLike: vi.fn(), onOpen: vi.fn(), ...over,
+  onToggleMute: vi.fn(), onForceMute: vi.fn(), stats: { likes: 3, comments: 1, liked: false }, onLike: vi.fn(), onOpen: vi.fn(), ...over,
 });
 
 afterEach(cleanup);

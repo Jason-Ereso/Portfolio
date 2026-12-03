@@ -17,16 +17,25 @@ const ERRORS: Record<string, string> = {
   name_profanity: 'That name isn’t allowed. Pick another one, or leave it blank to post anonymously.',
   name_too_long: 'Names can be up to 24 characters.',
   name_link: 'Names can’t contain links.',
+  name_reserved: 'That name belongs to the author. Pick another one, or leave it blank to post anonymously.',
   rate_limited: 'You’ve posted 5 comments in the last 10 minutes. Wait a few minutes, then post again.',
   unavailable: 'Comments are offline right now. Try again in a minute.',
 };
 const NAME_KEY = 'reels.commentName';
 
+// Storage throws when the browser blocks site data; the name is only a convenience.
+function readName(): string {
+  try { return window.localStorage.getItem(NAME_KEY) ?? ''; } catch { return ''; }
+}
+function saveName(name: string) {
+  try { window.localStorage.setItem(NAME_KEY, name); } catch { /* storage blocked */ }
+}
+
 export function CommentsSheet({ reel, photo, onClose, onPosted }: { reel: Reel; photo: string | null; onClose: () => void; onPosted: () => void }) {
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [more, setMore] = useState(false);
-  const [name, setName] = useState(() => (typeof window === 'undefined' ? '' : localStorage.getItem(NAME_KEY) ?? ''));
+  const [name, setName] = useState(() => (typeof window === 'undefined' ? '' : readName()));
   const [body, setBody] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [posting, setPosting] = useState(false);
@@ -66,15 +75,16 @@ export function CommentsSheet({ reel, photo, onClose, onPosted }: { reel: Reel; 
       });
       const data = await res.json().catch(() => ({ error: 'unavailable' }));
       if (!res.ok) { setError(ERRORS[data.error] ?? ERRORS.unavailable); return; }
-      localStorage.setItem(NAME_KEY, name.trim());
       setComments((c) => [data as Comment, ...(c ?? [])]);
       setBody('');
       onPosted();
     } catch {
       setError(ERRORS.unavailable);
+      return;
     } finally {
       setPosting(false);
     }
+    saveName(name.trim());
   };
 
   return (

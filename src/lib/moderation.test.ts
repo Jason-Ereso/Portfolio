@@ -30,7 +30,29 @@ describe('checkBody', () => {
   });
 });
 
+describe('review fixes', () => {
+  it('C2: catches Filipino profanity with trailing punctuation or digits', () => {
+    for (const s of ['Gago!', 'Puta!', 'tanga!', 'bobo!', 'tarantado!', 'kupal!', 'puta1', 'gago!!!'])
+      expect(reason(checkBody(s))).toBe('profanity');
+  });
+  it('I1: catches common variants and lookalike letters', () => {
+    for (const s of ['pota', 'potangina mo', 'tngina', 'ulul', 'bwiset', 'yawa', '\u0440uta', 'hayop ka', 'leche ka'])
+      expect(reason(checkBody(s))).toBe('profanity');
+  });
+  it('I1: allows ordinary Filipino comments', () => {
+    for (const s of ['Hayop sa galing ng edit!', 'leche flan', 'Lady Gaga vibes', 'Inamoy ko', 'Ina mo ba yan?', 'tang inaasahan', 'gagawin ko', 'putahe', 'tangkad', 'kantahan'])
+      expect(reason(checkBody(s))).toBe('ok');
+  });
+});
+
 describe('checkName', () => {
+  it('I1: allows real names', () => {
+    for (const n of ['Ina Morales', 'Ina Montes', 'Titi Reyes']) expect(reason(checkName(n))).toBe('ok');
+  });
+  it('reserves the owner handle and strips invisible characters', () => {
+    for (const n of ['jasonereso', 'Jason Ereso', '@JasonEreso', 'jason\u200Bereso']) expect(reason(checkName(n))).toBe('reserved');
+    expect(checkName('Ma\u202Eria')).toEqual({ ok: true, value: 'Maria' });
+  });
   it('accepts and trims', () => expect(checkName('  Maria ')).toEqual({ ok: true, value: 'Maria' }));
   it('rejects empty, long, profane', () => {
     expect(reason(checkName(''))).toBe('empty');

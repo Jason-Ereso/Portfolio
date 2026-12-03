@@ -59,14 +59,17 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
 
   const toggleLike = useCallback(async (slug: string, only?: 'like') => {
     const prev = stats[slug] ?? EMPTY_STATS;
-    if (only === 'like' && prev.liked) return;
-    const optimistic = { ...prev, liked: !prev.liked, likes: prev.likes + (prev.liked ? -1 : 1) };
-    setStats((s) => ({ ...s, [slug]: optimistic }));
+    const want = only === 'like' ? true : !prev.liked;
+    if (want === prev.liked) return;
+    setStats((s) => ({ ...s, [slug]: { ...prev, liked: want, likes: Math.max(0, prev.likes + (want ? 1 : -1)) } }));
+    const send = () => fetch(`/api/reels/${slug}/like`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ liked: want }),
+    }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
     try {
-      const res = await fetch(`/api/reels/${slug}/like`, { method: 'POST' });
-      if (!res.ok) throw new Error(String(res.status));
-      const { liked, count } = await res.json();
-      setStats((s) => ({ ...s, [slug]: { ...(s[slug] ?? EMPTY_STATS), liked, likes: count } }));
+      let data = await send();
+      if (data.needsCookie) data = await send(); // first request just issued the visitor cookie
+      if (data.needsCookie) throw new Error('cookies blocked');
+      setStats((s) => ({ ...s, [slug]: { ...(s[slug] ?? EMPTY_STATS), liked: data.liked, likes: data.count } }));
     } catch {
       setStats((s) => ({ ...s, [slug]: prev }));
     }
@@ -81,7 +84,8 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (panel || (e.target as HTMLElement).closest('input, textarea, [contenteditable]')) return;
+      if (panel || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
       if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); goTo(active + 1); }
       else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); goTo(active - 1); }
       else if (e.key === 'm') setMuted((m) => !m);
@@ -106,6 +110,7 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
             preload={i === active || i === active + 1}
             muted={muted}
             onToggleMute={() => setMuted((m) => !m)}
+            onForceMute={() => setMuted(true)}
             stats={stats[reel.slug] ?? EMPTY_STATS}
             onLike={(only) => toggleLike(reel.slug, only)}
             onOpen={(kind) => setPanel({ kind, reel })}

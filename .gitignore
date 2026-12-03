@@ -47,3 +47,6 @@ public/media/
 .superpowers/
 media-encode.log
 build.log
+content/sources.local.json
+content/resume.private.json
+start.log
