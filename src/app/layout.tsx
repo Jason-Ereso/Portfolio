@@ -4,7 +4,7 @@ import { SideNav } from '@/components/SideNav';
 import { PROFILE, SITE_URL } from '@/lib/profile';
 import './globals.css';
 
-const display = Big_Shoulders({ subsets: ['latin'], variable: '--font-display', axes: ['opsz'] });
+const display = Big_Shoulders({ subsets: ['latin'], variable: '--font-display', axes: ['opsz'], adjustFontFallback: false });
 const text = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-text' });
 
 export const metadata: Metadata = {

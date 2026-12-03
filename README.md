@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jason Ereso: Reels Portfolio
 
-## Getting Started
+A video-editing portfolio that works like a Reels feed. Each edit is a full-screen reel with like, comment and share. Includes a profile page, a web resume, and a comment moderation page.
 
-First, run the development server:
+Next.js 16 (App Router) · Neon Postgres (comments and likes) · Vercel Blob (videos) · deployed on Vercel.
+
+## Run it locally
 
 ```bash
+npm install
+node scripts/encode.mjs "../video-photo editor portoflio"   # compress videos into media-out/
+node scripts/upload.mjs --local                             # copy to public/media and write content/reels.json
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without `DATABASE_URL` the feed still works; likes and comments show as offline.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this repo to GitHub and import it in Vercel.
+2. In the Vercel project, open **Storage**:
+   - Create a **Neon** Postgres database. This sets `DATABASE_URL`.
+   - Create a **Blob** store. This sets `BLOB_READ_WRITE_TOKEN`.
+3. Add environment variables:
+   - `ADMIN_TOKEN`: a long random string. You type it on `/admin` to moderate comments.
+   - `IP_SALT`: another long random string. Used to hash visitor IPs for rate limiting.
+   - `NEXT_PUBLIC_SITE_URL`: your site URL, e.g. `https://jasonereso.vercel.app`.
+4. Pull the variables locally and set up the database and videos:
 
-## Learn More
+   ```bash
+   npx vercel env pull .env.local
+   node --env-file=.env.local scripts/migrate.mjs
+   node --env-file=.env.local scripts/upload.mjs        # uploads media-out/ to Blob, rewrites content/reels.json
+   ```
+5. Commit `content/reels.json` (now pointing at Blob URLs) and push. Vercel redeploys.
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Reels:** `content/reels.source.json`. Order, brand name, title, caption, category and the pinned comment for each reel. After editing, run `upload.mjs` again (with `--local` for dev).
+- **Profile photo:** drop a square `public/avatar.jpg`. It replaces the "JE" monogram everywhere.
+- **Bio and contact:** `src/lib/profile.ts`.
+- **Resume:** `content/resume.creative.json`, then rebuild the files (needs Microsoft Word on Windows):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+  ```bash
+  python resume-build/build_resume.py content/resume.creative.json public/resume/Jason_Ereso_Video_Editor_Resume --public
+  ```
+  `--public` leaves out the phone number for the copy on the website.
 
-## Deploy on Vercel
+## Comments
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Anyone can comment. A blank name posts as a generated animal name such as `APlayfulCat`, kept per browser.
+- English and Filipino profanity (including spaced and leetspeak spellings) and links are rejected: `src/lib/moderation.ts`, word list in `src/lib/words-fil.ts`.
+- 5 comments per 10 minutes and 60 likes per minute per visitor.
+- Moderate at `/admin` with `ADMIN_TOKEN`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tests
+
+```bash
+npm test        # unit, API and Postgres (PGlite) tests
+npm run lint
+npm run build
+```

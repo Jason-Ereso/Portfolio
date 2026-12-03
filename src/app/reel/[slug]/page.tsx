@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { Feed } from '@/components/feed/Feed';
 import { avatarPhoto } from '@/lib/avatar';
@@ -9,12 +10,11 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return getReels().map((r) => ({ slug: r.slug }));
 }
-export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const reel = getReel((await params).slug);
   if (!reel) return {};
-  const title = `${reel.title} for ${reel.brand}`;
+  const title = reel.title.includes(reel.brand) ? reel.title : `${reel.title} for ${reel.brand}`;
   return {
     title,
     description: reel.caption,
@@ -23,8 +23,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function ReelPage({ params }: Props) {
+async function ReelFeed({ params }: Props) {
   const { slug } = await params;
   if (!getReel(slug)) notFound();
   return <Feed reels={getReels()} startSlug={slug} photo={avatarPhoto()} />;
+}
+
+export default function ReelPage({ params }: Props) {
+  return (
+    <Suspense fallback={<main style={{ height: '100dvh' }} />}>
+      <ReelFeed params={params} />
+    </Suspense>
+  );
 }

@@ -4,7 +4,7 @@ import { AvatarView } from '@/components/Avatar';
 import { ProfileGrid } from '@/components/profile/ProfileGrid';
 import { avatarPhoto } from '@/lib/avatar';
 import { PROFILE, hireHref } from '@/lib/profile';
-import { CATEGORIES, getReels } from '@/lib/reels';
+import { CATEGORIES, brandCount, getReels } from '@/lib/reels';
 import { getPublicResume } from '@/lib/resume';
 import styles from './profile.module.css';
 
@@ -12,9 +12,7 @@ export const metadata: Metadata = { title: 'Profile' };
 
 export default function ProfilePage() {
   const reels = getReels();
-  const brands = new Set(reels.map((r) => r.brand).filter((b) => !['E-commerce', 'Talking Head', 'AI Production', 'Real Estate', 'Client ad', 'Client promo'].includes(b)));
   const resume = getPublicResume();
-  const years = new Date().getFullYear() - PROFILE.since;
   const highlights = CATEGORIES.map((c) => ({ ...c, cover: reels.find((r) => r.category === c.id)?.poster ?? '' }))
     .filter((c) => c.cover);
 
@@ -27,8 +25,8 @@ export default function ProfilePage() {
           <p className={styles.handle}>@{PROFILE.handle}, video editor in {PROFILE.location}</p>
           <ul className={styles.stats}>
             <li><strong>{reels.length}</strong> reels</li>
-            <li><strong>{brands.size}</strong> brands</li>
-            <li><strong>{years}</strong> years editing</li>
+            <li><strong>{brandCount()}</strong> brands</li>
+            <li>editing since <strong>{PROFILE.since}</strong></li>
           </ul>
           <p className={styles.bio}>{PROFILE.bio}</p>
           <div className={styles.actions}>

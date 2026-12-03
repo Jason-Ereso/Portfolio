@@ -32,6 +32,8 @@
   height: 100%;
   object-fit: contain;
 }
+/* Vertical edits fill the frame like a real reel; square and wide ones stay whole. */
+.fill { object-fit: cover; }
 .tap {
   position: absolute;
   inset: 0;
@@ -101,9 +103,9 @@
   position: absolute;
   z-index: 2;
   left: 0;
-  right: 72px;
+  right: 0;
   bottom: 0;
-  padding: 64px 16px 18px;
+  padding: 64px 76px 18px 16px;
   background: linear-gradient(to top, rgb(23 20 31 / 0.85), rgb(23 20 31 / 0));
   pointer-events: none;
 }
@@ -178,7 +180,7 @@
   cursor: pointer;
   filter: drop-shadow(0 1px 6px rgb(0 0 0 / 0.5));
 }
-.action span { font-size: 12px; font-weight: 600; }
+.action span { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .action:active svg { transform: scale(0.88); }
 .liked { color: var(--marigold); }
 .liked svg { animation: pop 320ms var(--ease-out); }
@@ -191,7 +193,7 @@
     aspect-ratio: 9 / 16;
     border-radius: var(--radius-stage);
   }
-  .overlay { right: 0; }
+  .overlay { padding-right: 16px; }
   .rail {
     position: static;
     align-self: flex-end;

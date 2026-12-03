@@ -105,7 +105,7 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
         {near && <div className={styles.backdrop} style={{ backgroundImage: `url(${reel.poster})` }} aria-hidden />}
         <video
           ref={video}
-          className={styles.video}
+          className={`${styles.video} ${ratio < 0.6 ? styles.fill : ''}`}
           src={near ? reel.src : undefined}
           poster={near ? reel.poster : undefined}
           preload={preload ? 'auto' : 'none'}
@@ -153,7 +153,7 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
             <a className={styles.hire} href={hireHref}>Hire me</a>
           </div>
           <p className={`${styles.caption} ${expanded ? styles.open : ''}`}>
-            <strong>{reel.title}.</strong> {reel.caption}
+            <strong>{/[.!?]$/.test(reel.title) ? reel.title : `${reel.title}.`}</strong> {reel.caption}
           </p>
           {!expanded && (
             <button type="button" className={styles.more} onClick={() => setExpanded(true)}>more</button>

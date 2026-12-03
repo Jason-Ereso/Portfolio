@@ -21,7 +21,6 @@ body {
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
-  font-variant-numeric: tabular-nums;
 }
 a { color: inherit; }
 button { font: inherit; color: inherit; }

@@ -35,7 +35,11 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
     if (!root) return;
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
+        // Zero-height targets (before CSS lands) report as intersecting; only trust real, mostly-visible slides.
+        const best = entries
+          .filter((e) => e.isIntersecting && e.boundingClientRect.height > 0 && e.intersectionRatio >= 0.6)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (best) setActive(Number((best.target as HTMLElement).dataset.index));
       },
       { root, threshold: 0.6 },
     );
