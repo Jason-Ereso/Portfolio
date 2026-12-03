@@ -36,7 +36,7 @@ for (const meta of entries) {
     src = `/media/${meta.slug}.mp4`; poster = `/media/${meta.slug}.jpg`;
   } else {
     const prev = prevBySlug.get(meta.slug);
-    const opts = { access: 'public', addRandomSuffix: false, allowOverwrite: true };
+    const opts = { token: process.env.BLOB_READ_WRITE_TOKEN, access: 'public', addRandomSuffix: false, allowOverwrite: true };
     const upload = async (file, ext, contentType, current) => {
       const buf = readFileSync(file);
       const path = blobPath(meta.slug, ext, buf);
