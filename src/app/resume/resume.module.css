@@ -1,0 +1,74 @@
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px calc(96px + env(safe-area-inset-bottom));
+}
+.downloads { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 14px; }
+.downloads a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--plum-2);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+.downloads a:first-child { background: var(--marigold); color: var(--plum); }
+
+/* The resume itself is a light "paper" sheet so it reads like the document it is. */
+.sheet {
+  background: var(--paper);
+  color: #231e2b;
+  border-radius: 6px;
+  padding: clamp(22px, 5vw, 56px);
+  line-height: 1.5;
+}
+.head { margin-bottom: 18px; }
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: 'opsz' 72;
+  font-size: clamp(48px, 9vw, 84px);
+  line-height: 0.85;
+}
+.role { margin: 8px 0 0; font-weight: 600; }
+.contact { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: #5a5166; }
+.contact a { color: inherit; }
+.summary { margin: 0 0 8px; max-width: 72ch; }
+.h2 {
+  margin: 26px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #231e2b;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 72;
+  font-size: 28px;
+  line-height: 1;
+}
+.skills { margin: 0; }
+.skills div { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 6px 0; }
+.skills dt { font-weight: 700; }
+.skills dd { margin: 0; }
+.job { margin: 0 0 16px; }
+.jobHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.jobHead h3 { margin: 0; font-size: 16px; }
+.dates { margin: 0; font-size: 14px; color: #5a5166; }
+.org { margin: 0; color: #5a5166; font-size: 14px; }
+.job ul { margin: 6px 0 0; padding-left: 18px; }
+.job li { margin: 3px 0; max-width: 78ch; }
+.tech { margin: 6px 0 0; font-size: 13px; color: #5a5166; }
+
+@media (min-width: 700px) {
+  .skills div { grid-template-columns: 200px 1fr; gap: 16px; }
+}
+@media (min-width: 900px) {
+  .main { margin-left: calc(var(--rail-w) + max(0px, (100vw - var(--rail-w) - 860px) / 2)); padding: 40px 32px 80px; }
+}
+@media print {
+  .downloads { display: none; }
+  .main { margin: 0; padding: 0; max-width: none; }
+  .sheet { border-radius: 0; padding: 0; }
+}

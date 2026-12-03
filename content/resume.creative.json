@@ -1,0 +1,94 @@
+{
+  "name": "JASON G. ERESO",
+  "role": "Video Editor · Social Media & Marketing Creative",
+  "contact": [
+    "Laguna, Philippines",
+    "j.ereso157@gmail.com",
+    "linkedin.com/in/jason-ereso"
+  ],
+  "links": {
+    "j.ereso157@gmail.com": "mailto:j.ereso157@gmail.com",
+    "linkedin.com/in/jason-ereso": "https://www.linkedin.com/in/jason-ereso"
+  },
+  "summary": "Video editor and social media creative who has edited ads, UGC and Reels part-time since 2022 for about 20 Filipino brands in jewelry, beauty, food, travel, real estate and local services. I cut hook-first ad creatives in 9:16, 1:1 and 16:9 and build them as concept variants for testing on Meta. I also produce AI-assisted content with Higgsfield, HeyGen, ElevenLabs and Google Flow. My day job as a software engineer means I pick up new tools and workflows quickly.",
+  "skills": [
+    [
+      "Video Editing & Motion",
+      "Adobe Premiere Pro, Adobe After Effects, CapCut, motion text and captions, sound design and music editing, color correction, pacing and hook-first structure"
+    ],
+    [
+      "Design & Photo",
+      "Adobe Photoshop, Canva, thumbnails, social graphics, ad statics"
+    ],
+    [
+      "AI Production",
+      "Higgsfield, HeyGen (AI avatars), ElevenLabs (AI voiceover), Google Flow (AI video generation), prompt writing"
+    ],
+    [
+      "Social & Marketing",
+      "Meta Ads, ad creative variants for testing, UGC and creator-style content, short-form scripting, Reels, TikTok and Stories formats"
+    ],
+    [
+      "Formats",
+      "E-commerce ads, UGC, talking head, jingle and music-driven edits, travel and hospitality promos, real estate videos, service ads"
+    ]
+  ],
+  "experience": [
+    {
+      "title": "Video Editor & Social Media Creative",
+      "company": "Freelance",
+      "location": "Remote, part-time",
+      "dates": "2022 – Present",
+      "bullets": [
+        "Edit short-form ads, UGC and Reels for about 20 brands, including YumChi, Camaya Coast, Ureshii, Monneth, Timeless Jewelry, CDS, Pomes Foodhub and FiberHealth Plus",
+        "Build ad concept sets for testing, such as a 3-concept YumChi reseller set (storytelling, direct offer, problem–solution) and a 3-strategy Monneth set (proof of process, urgency and social proof, product showcase)",
+        "Deliver in 9:16, 1:1 and 16:9 for Meta feed, Reels, Stories, TikTok and YouTube, with captions designed to work with the sound off",
+        "Edit talking-head, raw UGC, jingle-driven, cinematic real estate, and travel and hospitality videos, including sound design, motion text and color",
+        "Produce AI-generated ads and voiceovers with Higgsfield, HeyGen, ElevenLabs and Google Flow, then finish them with a full edit",
+        "Work through client feedback rounds, managing versions and revisions to final delivery"
+      ],
+      "tech": "Premiere Pro, After Effects, CapCut, Photoshop, Canva, Higgsfield, HeyGen, ElevenLabs, Google Flow"
+    },
+    {
+      "title": "Junior Python Developer",
+      "company": "ShipERP / ERP Integrated Solutions Inc.",
+      "location": "Remote",
+      "dates": "Sept 2025 – Present",
+      "bullets": [
+        "Build an AI-powered LLM chatbot with FastAPI and OpenAI models, and maintain carrier API integrations (FedEx, UPS, DHL and others)",
+        "Use Claude Code, Gemini and ChatGPT daily, which carries over into fast adoption of AI creative tools"
+      ],
+      "tech": ""
+    },
+    {
+      "title": "Freelance QA Tester",
+      "company": "Salary.com",
+      "location": "Remote, part-time",
+      "dates": "Dec 2025 – Mar 2026",
+      "bullets": [
+        "Reviewed 1,000+ client websites against Figma designs for visual, layout and usability issues, often 50+ pages a day"
+      ],
+      "tech": ""
+    }
+  ],
+  "projectsHeading": "PORTFOLIO",
+  "projects": [
+    {
+      "title": "Reels Portfolio",
+      "context": "Personal website",
+      "dates": "2026",
+      "bullets": [
+        "My edits presented as a Reels-style feed with likes, comments and sharing, built with Next.js and hosted on Vercel"
+      ],
+      "tech": ""
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Computer Science, Major in Intelligent Systems – Magna Cum Laude",
+      "school": "Laguna State Polytechnic University – Los Baños Campus",
+      "dates": "2024"
+    }
+  ],
+  "certifications": []
+}

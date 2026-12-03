@@ -1,0 +1,25 @@
+.brand { margin: 12px 0 0; color: var(--lilac); font-size: 14px; }
+.title {
+  margin: 2px 0 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 72;
+  font-size: 40px;
+  line-height: 0.95;
+}
+.caption { margin: 0 0 18px; max-width: 60ch; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 0 0 18px; background: var(--plum-3); border-radius: 12px; overflow: hidden; }
+.facts div { background: var(--plum); padding: 10px 12px; }
+.facts dt { font-size: 12px; color: var(--lilac); }
+.facts dd { margin: 2px 0 0; font-weight: 600; font-size: 14px; }
+.note { margin: 0; color: rgb(243 238 230 / 0.85); max-width: 60ch; }
+.cta {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--marigold);
+  color: var(--plum);
+  font-weight: 700;
+  text-decoration: none;
+}

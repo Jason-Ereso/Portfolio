@@ -1,0 +1,14 @@
+.main { position: relative; }
+.scroller {
+  height: calc(100dvh - 56px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.scroller::-webkit-scrollbar { display: none; }
+
+@media (min-width: 900px) {
+  .main { margin-left: var(--rail-w); }
+  .scroller { height: 100dvh; }
+}

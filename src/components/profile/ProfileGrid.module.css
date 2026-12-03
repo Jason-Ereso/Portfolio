@@ -1,0 +1,74 @@
+.highlights {
+  list-style: none;
+  margin: 0 -16px;
+  padding: 0 16px 6px;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.highlight {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--plum-3);
+  transition: background 160ms;
+}
+.ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid var(--plum); }
+.highlight[aria-pressed='true'] .ring { background: var(--marigold); }
+.highlight:hover .ring { background: var(--lilac); }
+.highlight[aria-pressed='true']:hover .ring { background: var(--marigold); }
+.hlabel { font-size: 13px; font-weight: 500; white-space: nowrap; }
+.count { margin: 22px 0 10px; color: var(--lilac); font-size: 14px; }
+.count button { padding: 0; border: 0; background: none; color: var(--paper); text-decoration: underline; cursor: pointer; }
+
+.grid {
+  list-style: none;
+  margin: 0 -16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: var(--plum-2);
+  text-decoration: none;
+}
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease-out); }
+.tile:hover img { transform: scale(1.04); }
+.meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 24px 8px 7px;
+  background: linear-gradient(to top, rgb(23 20 31 / 0.85), transparent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.brand { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dur { flex: none; }
+
+@media (min-width: 700px) {
+  .highlights { margin: 0; padding: 0 0 6px; gap: 26px; }
+  .ring { width: 88px; height: 88px; }
+  .grid { margin: 0; gap: 4px; }
+  .tile { border-radius: 4px; }
+}
