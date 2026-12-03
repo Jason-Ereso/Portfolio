@@ -34,6 +34,13 @@ Without `DATABASE_URL` the feed still works; likes and comments show as offline.
    ```
 5. Commit `content/reels.json` (now pointing at Blob URLs) and push. Vercel redeploys.
 
+## Local-only files (never committed)
+
+- `content/sources.local.json`: maps each reel slug to its source video path. The client folders are named after contact people, so this stays off GitHub. `encode.mjs` needs it.
+- `content/resume.private.json`: `{"extraContact": ["<phone>"]}`. It's added to the resume only when you build without `--public`.
+
+Back both up somewhere private. A fresh clone can't re-encode videos without the first one.
+
 ## Editing content
 
 - **Reels:** `content/reels.source.json`. Order, brand name, title, caption, category and the pinned comment for each reel. After editing, run `upload.mjs` again (with `--local` for dev).
