@@ -54,3 +54,4 @@ start.log
 .vercel
 .env*
 upload.log
+tokens.txt

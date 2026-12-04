@@ -1,0 +1,69 @@
+# Handoff: where the Reels Portfolio stands
+
+Last updated 2026-12-04. This note is for Jason and for any new Claude session, whether in Claude Code or the claude.ai Portfolio project. Read `CLAUDE.md` first for how the project works.
+
+## What was asked for
+
+1. A portfolio site in the spirit of engelbert-video-editor.netlify.app, but shaped like Instagram Reels. Every reel is one of Jason's edits, posted by him as the original poster, with like, comment and share buttons.
+2. A separate resume for video editor, social media manager and marketing roles, with skills matching the tools he uses.
+3. Hosting on Vercel, with a database for comments. Anyone can comment under their own name or a catchy generated name like "APlayfulCat", and offensive words are filtered.
+4. No AI-slop UI or fonts.
+
+## What's done
+
+- **Live site:** https://portfolio-ruby-sigma-fl9l2i35k7.vercel.app
+  - All 52 edits are in the feed, compressed from 3.2 GB to 426 MB (H.264, 1280 px max on the long side, up to 30 fps) and served from a public Vercel Blob store.
+  - Pages: the feed `/`, single reels `/reel/<slug>`, the profile `/profile` (stats, category filter, grid, skills), the resume `/resume` with PDF and DOCX downloads, and moderation at `/admin`.
+  - The database is Neon Postgres. The tables are created, and comments and likes work end to end.
+- **Code:** https://github.com/Jason-Ereso/Portfolio, branch `main`. All 68 tests pass, and lint and the build are clean.
+- **Resume:**
+  - The public copy (no phone number) is at `public/resume/`.
+  - The private copy, with his phone number, is at `F:\Projects\Portfolio\resume\creative\`. It's on Jason's PC only.
+- **Checks on the live site:** the pages load, a made-up reel link returns 404, videos play, liking works against the real database, and the filter rejects "p u t a".
+- **Process:** design spec, then plan, then building with tests first, then a whole-project review by a separate reviewer, and one round of fixes.
+  - The review found two serious bugs, both fixed: opening comments crashed the page when the browser blocked site storage, and "Gago!" got past the filter.
+  - It also flagged four more problems, all fixed: an autoplay freeze on iOS, likes that could be inflated, a race in the rate limit, and private data in the git history (scrubbed).
+
+## Decisions made without Jason
+
+He should check these.
+
+- Tap toggles sound (as on Instagram) instead of pausing. Hold pauses, and double-tap likes.
+- The ad category is called "Ads" rather than "E-com Ads".
+- The Monneth V1 and V2 reels use the watermarked exports, because no clean versions exist.
+- No tool names appear in the pinned comments, because it's unknown which tool was used for which edit.
+- The pinned comments are drafts, written from file names and video frames. Unverifiable claims were removed.
+- Brands were identified from video frames: script-5 and script-9 are an aesthetic clinic, property-tour is a real estate agent, and Kuya Pabili is a delivery service in Bicol. The reel `christina-promo` was renamed `property-tour` because the old name was a person's name.
+- The phone number appears only on the private resume.
+- The profile says "editing since 2022" rather than a computed number of years.
+- The resume lists editing as "2022 – Present, part-time" with no months or metrics. Jason said real dates can come later.
+
+## Known small issues, left for later
+
+- A garbled `/reel/%E0...` URL gives a 500 instead of a 404, because `decodeURIComponent` isn't wrapped in the proxy.
+- A like request that fails can overwrite a newer like state.
+- `/admin` returns a 500 on malformed JSON.
+- If `IP_SALT` is missing, the site doesn't refuse to run. It also trusts the first `x-forwarded-for` entry.
+- Accessibility:
+  - There's no visible pause control for mouse users.
+  - Two controls are both labelled "Turn sound on".
+  - The like count isn't read out on the like button.
+  - The comment sheets don't keep keyboard focus inside them.
+- No test checks that every link in `reels.json` uses `https://` before a deploy.
+- Opening a shared reel link can briefly show the first reel before jumping to the right one.
+
+## Next steps
+
+1. Post a real comment on the live site, then hide or delete it at `/admin`. This is the one flow not yet tested live.
+2. Add a nicer domain in Vercel under `Settings → Domains`, for example `jasonereso.vercel.app`.
+3. Add the profile photo as a square image at `public/avatar.jpg`, then commit and push.
+4. Review and edit the pinned comments and captions in `content/reels.source.json`. Then run `node --env-file=.env.local scripts/upload.mjs` to regenerate `reels.json`, and commit and push.
+5. Fill in real dates and results on the resume (`content/resume.creative.json`), rebuild the PDF and DOCX, and push.
+6. Delete the unused private Blob store `portfolio-blob` if it still exists.
+7. Back up `content/sources.local.json` and `content/resume.private.json`. They are only on Jason's PC, and re-encoding the videos needs the first one.
+
+## Using this from the claude.ai Portfolio project
+
+`/send-to-project` doesn't work for this account, so connect the repo from the project instead. In the project's knowledge panel, choose **+ → GitHub → Jason-Ereso/Portfolio**, and tick `CLAUDE.md`, `README.md`, `docs/`, `content/` and `src/`. After each push, press sync so the project sees the latest version.
+
+The full Claude Code conversation can be reopened from the desktop app sidebar, or with `claude --resume` run in `F:\Projects\Portfolio`.
