@@ -1,5 +1,37 @@
 [
   {
+    "slug": "property-tour",
+    "brand": "Real Estate",
+    "title": "Property Tour",
+    "category": "travel",
+    "caption": "Agent-led property walkthrough, vertical.",
+    "pinned": "Agent-hosted property tour edited for vertical: the agent talks, the edit shows what he is pointing at."
+  },
+  {
+    "slug": "real-estate-montage",
+    "brand": "Real Estate",
+    "title": "Real Estate Montage",
+    "category": "travel",
+    "caption": "Vertical property montage.",
+    "pinned": "Property montage edited for vertical."
+  },
+  {
+    "slug": "rc-north-pad-villas",
+    "brand": "R&C North Pad",
+    "title": "2 Villa Options",
+    "category": "travel",
+    "caption": "Two villas, one getaway. Side-by-side tour for R&C North Pad.",
+    "pinned": "Property walkthrough for R&C North Pad comparing their two villa options, so guests can choose before they message."
+  },
+  {
+    "slug": "cinematic-real-estate",
+    "brand": "Real Estate",
+    "title": "Cinematic Real Estate",
+    "category": "travel",
+    "caption": "Cinematic real estate film, Sony FX3 footage.",
+    "pinned": "A widescreen real estate film shot on a Sony FX3, cut to music."
+  },
+  {
     "slug": "yumchi-saan-mo-nabili",
     "brand": "YumChi",
     "title": "Saan Mo Nabili 'Yan?",
@@ -54,14 +86,6 @@
     "category": "ugc",
     "caption": "Ureshii promo, script 7: cutting a ten-step shelf down to one.",
     "pinned": "Same Ureshii batch, different pain point: too many products on the shelf. The pacing mirrors the clutter, then calms down when the product enters."
-  },
-  {
-    "slug": "rc-north-pad-villas",
-    "brand": "R&C North Pad",
-    "title": "2 Villa Options",
-    "category": "travel",
-    "caption": "Two villas, one getaway. Side-by-side tour for R&C North Pad.",
-    "pinned": "Property walkthrough for R&C North Pad comparing their two villa options, so guests can choose before they message."
   },
   {
     "slug": "wander-tourist-visa",
@@ -262,30 +286,6 @@
     "category": "ugc",
     "caption": "UGC ad for Ureshii Gluta, script 8.",
     "pinned": "Script 8 for Ureshii Gluta, a different hook on the same product for testing."
-  },
-  {
-    "slug": "property-tour",
-    "brand": "Real Estate",
-    "title": "Property Tour",
-    "category": "travel",
-    "caption": "Agent-led property walkthrough, vertical.",
-    "pinned": "Agent-hosted property tour edited for vertical: the agent talks, the edit shows what he is pointing at."
-  },
-  {
-    "slug": "cinematic-real-estate",
-    "brand": "Real Estate",
-    "title": "Cinematic Real Estate",
-    "category": "travel",
-    "caption": "Cinematic real estate film, Sony FX3 footage.",
-    "pinned": "A widescreen real estate film shot on a Sony FX3, cut to music."
-  },
-  {
-    "slug": "real-estate-montage",
-    "brand": "Real Estate",
-    "title": "Real Estate Montage",
-    "category": "travel",
-    "caption": "Vertical property montage.",
-    "pinned": "Property montage edited for vertical."
   },
   {
     "slug": "madlocal-test",
