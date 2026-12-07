@@ -1,5 +1,18 @@
 [
   {
+    "slug": "real-estate-highlights",
+    "brand": "Real Estate",
+    "title": "Real Estate Highlights",
+    "category": "travel",
+    "caption": "12-second highlight edit of a home listing, 16:9.",
+    "pinned": "A short highlight cut: it opens on my name over the living room, moves through the kitchen, living areas, bedrooms and bath with warm light-leak transitions, and lands back on the living room.",
+    "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/real-estate-highlights-1939b77516.mp4",
+    "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/real-estate-highlights-6ef4638cac.jpg",
+    "width": 1280,
+    "height": 720,
+    "duration": 12.4
+  },
+  {
     "slug": "modern-home-walkthrough",
     "brand": "Real Estate",
     "title": "Modern Home Walkthrough",

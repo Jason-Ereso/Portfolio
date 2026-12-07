@@ -40,5 +40,7 @@ describe('reel manifest', () => {
       for (const w of people) expect(text, `${r.slug} mentions "${w}"`).not.toMatch(new RegExp(`\\b${w}\\b`));
     }
   });
+  // Jason's request: the highlight reel with his name always opens the feed. New reels go after it.
+  it('opens the feed with the real estate highlights reel', () => expect(reels[0].slug).toBe('real-estate-highlights'));
   it('returns undefined for unknown slugs', () => expect(getReel('nope')).toBeUndefined());
 });
