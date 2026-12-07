@@ -1,6 +1,6 @@
 # Handoff: where the Reels Portfolio stands
 
-Last updated 2026-12-04. This note is for Jason and for any new Claude session, whether in Claude Code or the claude.ai Portfolio project. Read `CLAUDE.md` first for how the project works.
+Last updated 2026-12-07. This note is for Jason and for any new Claude session, whether in Claude Code or the claude.ai Portfolio project. Read `CLAUDE.md` first for how the project works.
 
 ## What was asked for
 
@@ -54,15 +54,37 @@ These were left over from the final review and are now fixed, each with a test t
 - A Vercel build now fails if `content/reels.json` still has local `/media` paths (`src/lib/manifest.ts`).
 - Shared reel links stay hidden until they've jumped to the right reel, so the first reel no longer flashes.
 
+## Changes on 2026-12-07 (claude.ai session)
+
+- **Real estate reels now lead the feed** (commit `77b2d17`, pushed by Jason): `property-tour`, `real-estate-montage`, `rc-north-pad-villas`, `cinematic-real-estate`, then the other 48 in their old order. Order only; no reel entry changed and no video was re-uploaded.
+- **Source folder audit.** `video-photo editor portoflio` has 63 MP4s; 52 are on the site, and all 52 sources still exist. The 11 not used:
+  - Watermarked copies of reels whose clean version is used: Easecox Platino, R&C North Pad, FiberHealth Plus, Pomes Foodhub, Monneth V3 REVISED A Carousel and B Lookbook.
+  - Older version: Client 16 `SCRIPT 5 VIDEO` (the REVISE cut is used).
+  - Identical copies: the Casa De Viajero and Ylocos files inside the Hernando folder, and `Performing Ecommerce Ads/Sample 1`, which is the same file as `AI generated/Sample 1` (used as `ai-sample-1`).
+  - Not used and not a copy: Monneth `V3 Product Showcase (watermark center)`. Probably superseded by the REVISED cuts; Jason to confirm.
+  - The 9 zips are the Drive downloads of the same folders. The Drive zip lists an empty `CLIENT 22_ Jennalyn` folder, so no Client 22 video was ever downloaded.
+- **Graphify** is connected to this repo for code questions (see `CLAUDE.md`).
+
+## Open questions for Jason
+
+1. Confirm the source and editing credit for `cinematic-real-estate` before featuring it in real estate applications. It's 4th in the feed until then.
+2. Is Monneth `V3 Product Showcase` a separate edit worth adding as reel 53?
+3. Did Client 22 have edits? If so, download them from Drive.
+4. Should `ai-sample-1` also be labelled as a performing e-commerce ad?
+5. `rc-north-pad-villas` was counted as real estate (a villa walkthrough). Keep it in the lead group?
+
 ## Next steps
 
-1. Post a real comment on the live site, then hide or delete it at `/admin`. This is the one flow not yet tested live.
-2. Add a nicer domain in Vercel under `Settings → Domains`, for example `jasonereso.vercel.app`.
-3. Add the profile photo as a square image at `public/avatar.jpg`, then commit and push.
-4. Review and edit the pinned comments and captions in `content/reels.source.json`. Then run `node --env-file=.env.local scripts/upload.mjs` to regenerate `reels.json`, and commit and push.
-5. Fill in real dates and results on the resume (`content/resume.creative.json`), rebuild the PDF and DOCX, and push.
-6. Delete the unused private Blob store `portfolio-blob` if it still exists.
-7. Back up `content/sources.local.json` and `content/resume.private.json`. They are only on Jason's PC, and re-encoding the videos needs the first one.
+1. For real estate applications, link straight to a reel (for example `/reel/property-tour`) rather than the home feed.
+2. Consider splitting a "Real Estate" category out of "Travel & Property" (`CATEGORIES` in `src/lib/reels.ts`), so the profile filter shows only property work.
+3. Rewrite the real estate captions and pinned comments with what Jason actually did on each (pacing, sound, handling the agent's footage). They're one-line drafts now.
+4. Post a real comment on the live site, then hide or delete it at `/admin`. This is the one flow not yet tested live.
+5. Add a nicer domain in Vercel under `Settings → Domains`, for example `jasonereso.vercel.app`.
+6. Add the profile photo as a square image at `public/avatar.jpg`, then commit and push.
+7. Review and edit the pinned comments and captions in `content/reels.source.json`. Then run `node --env-file=.env.local scripts/upload.mjs` to regenerate `reels.json`, and commit and push.
+8. Fill in real dates and results on the resume (`content/resume.creative.json`), rebuild the PDF and DOCX, and push.
+9. Delete the unused private Blob store `portfolio-blob` if it still exists.
+10. Back up `content/sources.local.json` and `content/resume.private.json`. They are only on Jason's PC, and re-encoding the videos needs the first one.
 
 ## Using this from the claude.ai Portfolio project
 

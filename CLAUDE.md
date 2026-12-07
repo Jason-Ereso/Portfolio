@@ -40,7 +40,7 @@ Run `npm test`, `npm run lint` and `npm run build` before any commit. Fixing a b
 
 ## Where things live
 
-- `content/reels.source.json`: the list of reels, in display order (slug, brand, title, category, caption, pinned comment). Edit it, then run `upload.mjs` again to regenerate `content/reels.json`, which is generated. Don't hand-edit `reels.json`.
+- `content/reels.source.json`: the list of reels, in display order (slug, brand, title, category, caption, pinned comment). Edit it, then run `upload.mjs` again to regenerate `content/reels.json`, which is generated. Don't hand-edit `reels.json`. Reordering only changes `reels.json`'s order: blobs are named by content hash, so nothing is re-uploaded.
 - `content/resume.creative.json`: resume data, used by both `/resume` and the PDF/DOCX builder.
 - `src/lib/profile.ts`: name, handle, bio, email, LinkedIn.
 - `src/lib/moderation.ts` and `src/lib/words-fil.ts`: the comment filter.
@@ -51,6 +51,7 @@ Run `npm test`, `npm run lint` and `npm run build` before any commit. Fixing a b
 - `src/components/feed/`: the feed, the reel card, and the comment, share and details sheets.
 - `src/app/admin`: comment moderation, protected by `ADMIN_TOKEN`.
 - `public/avatar.jpg`: the profile photo, which Jason will add. Until then a "JE" monogram is shown.
+- On Jason's PC the repo is `F:\Projects\Portfolio\reels-portfolio`. The source videos are in the sibling folder `F:\Projects\Portfolio\video-photo editor portoflio` (the misspelling is the real folder name). `content/sources.local.json` maps each slug to its source file there.
 
 ## Rules Jason set, and decisions made with him
 
@@ -59,6 +60,7 @@ Run `npm test`, `npm run lint` and `npm run build` before any commit. Fixing a b
 - **Don't invent anything on the resume.** The editing experience is "2022 – Present, part-time" with no months and no made-up metrics. Jason said dates can be filled in later.
 - **No fake visitor comments.** Each reel has one pinned comment from Jason instead, a short case study. These are drafts and Jason edits them.
 - **Comments:** anyone can comment under a name they choose, or anonymously under a generated name like "APlayfulCat" (An/A + Adjective + Animal). Links, English and Filipino profanity (including spaced and leetspeak spellings), and the names "Jason Ereso" and "@jasonereso" are rejected. The limits are 5 comments per 10 minutes per IP hash and 60 likes per minute. Ordinary phrases like "Hayop sa galing" and "leche flan" must still get through, and there are tests for that.
+- **Feed order:** the real estate reels lead the feed (`property-tour`, `real-estate-montage`, `rc-north-pad-villas`, `cinematic-real-estate`), at Jason's request, to target real estate editing roles. Keep them first unless he says otherwise.
 - **Reel gestures:** tap toggles sound (as on Instagram), double-tap likes, and press-and-hold pauses.
 - **Design:** dark plum and paper with a marigold accent (`#17141f`, `#221d2c`, `#2e2839`, `#f3eee6`, `#9c93a8`, `#f5b82e`). Jason asked for no AI-slop UI or fonts, so keep that direction and don't add generic gradients, card grids or default fonts.
 - **Resume skills** must match the tools he uses: Premiere Pro, After Effects, CapCut, Photoshop, Canva, Meta Ads, Higgsfield, HeyGen, ElevenLabs and Google Flow.
@@ -83,3 +85,7 @@ For local scripts, `npx vercel env pull .env.local` does **not** fetch Sensitive
 - The `IntersectionObserver` in `Feed.tsx` ignores entries with zero height. Without that, it picks the last reel on load.
 - Git on this PC: the global `credential.helper` is set to the old `manager-core`. Push with `git -c credential.helper= -c credential.helper=manager push`, or have Jason fix it with `git config --global credential.helper manager`.
 - `next dev` writes `AGENTS.md` again on its own. Commit it as it is.
+- Claude can't push to GitHub from a claude.ai/Cowork session: the shell on Jason's PC may clone and fetch but not push, and the Claude GitHub App isn't installed on this repo. Commit locally, then Jason pushes from his own terminal with the command above.
+- `node_modules` is installed on Windows, so `npm test` fails in the Linux shell Cowork runs on Jason's PC (missing rolldown binding). Run tests in Jason's own terminal; don't reinstall `node_modules` from the Linux shell.
+- That Linux shell has no global git identity. Commit with `git -c user.name="Jason Ereso" -c user.email="jason.ga.ereso@gmail.com" commit ...`, and request delete permission first, because git removes its own `.lock` files.
+- Graphify (code graph MCP) indexes this repo as `Jason-Ereso/Portfolio` in workspace `jason-s-workspace-9dd3f8`. On the Free plan it indexes code and `README.md` only, not `docs/` or `CLAUDE.md`.
