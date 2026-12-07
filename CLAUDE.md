@@ -6,7 +6,7 @@ Jason's video-editing portfolio, built as an Instagram Reels-style feed. Each re
 
 Jason is a software engineer who edits video part-time (2022 to present). The site and resume are for video editor, social media manager and marketing roles.
 
-- Live: https://portfolio-ruby-sigma-fl9l2i35k7.vercel.app (Vercel project `jason-9254/portfolio`)
+- Live: https://www.jasonereso.xyz (Vercel project `jason-9254/portfolio`)
 - Repo: https://github.com/Jason-Ereso/Portfolio (branch `main`; every push to `main` deploys to production)
 - Design spec: `docs/superpowers/specs/2026-12-04-reels-portfolio-design.md`
 - Build plan: `docs/superpowers/plans/2026-12-04-reels-portfolio.md`
@@ -50,7 +50,7 @@ Run `npm test`, `npm run lint` and `npm run build` before any commit. Fixing a b
 - `src/proxy.ts`: returns a 404 for unknown `/reel/<slug>`. A streamed page has already sent its 200 before `notFound()` runs, so the check has to happen here.
 - `src/components/feed/`: the feed, the reel card, and the comment, share and details sheets.
 - `src/app/admin`: comment moderation, protected by `ADMIN_TOKEN`.
-- `public/avatar.jpg`: the profile photo, which Jason will add. Until then a "JE" monogram is shown.
+- `public/avatar.jpg`: the profile photo, a 640 px square crop of Jason's headshot. Deleting it brings back the "JE" monogram.
 - On Jason's PC the repo is `F:\Projects\Portfolio\reels-portfolio`. The source videos are in the sibling folder `F:\Projects\Portfolio\video-photo editor portoflio` (the misspelling is the real folder name). `content/sources.local.json` maps each slug to its source file there.
 
 ## Rules Jason set, and decisions made with him

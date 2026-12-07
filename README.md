@@ -24,7 +24,7 @@ Without `DATABASE_URL` the feed still works; likes and comments show as offline.
 3. Add environment variables:
    - `ADMIN_TOKEN`: a long random string. You type it on `/admin` to moderate comments.
    - `IP_SALT`: another long random string. Used to hash visitor IPs for rate limiting.
-   - `NEXT_PUBLIC_SITE_URL`: your site URL, e.g. `https://jasonereso.vercel.app`.
+   - `NEXT_PUBLIC_SITE_URL`: your site URL, e.g. `https://www.jasonereso.xyz`.
 4. Pull the variables locally and set up the database and videos:
 
    ```bash

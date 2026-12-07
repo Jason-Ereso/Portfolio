@@ -61,6 +61,9 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
       v.pause();
       v.currentTime = 0;
     }
+    // Next keeps a page you navigate away from mounted but hidden, which runs this cleanup.
+    // Without it, the reel's sound carries on under /profile and /resume.
+    return () => v.pause();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
 

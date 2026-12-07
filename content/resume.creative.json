@@ -3,12 +3,14 @@
   "role": "Video Editor, Social Media and Marketing Creative",
   "contact": [
     "Laguna, Philippines",
+    "jasonereso.xyz",
     "j.ereso157@gmail.com",
     "linkedin.com/in/jason-ereso"
   ],
   "links": {
     "j.ereso157@gmail.com": "mailto:j.ereso157@gmail.com",
-    "linkedin.com/in/jason-ereso": "https://www.linkedin.com/in/jason-ereso"
+    "linkedin.com/in/jason-ereso": "https://www.linkedin.com/in/jason-ereso",
+    "jasonereso.xyz": "https://www.jasonereso.xyz"
   },
   "summary": "Video editor and social media creative who has edited ads, UGC and Reels part-time since 2022 for about 20 Filipino brands in jewelry, beauty, food, travel, real estate and local services. I cut hook-first ad creatives in 9:16, 1:1 and 16:9 and build them as concept variants for testing on Meta. I also produce AI-assisted content with Higgsfield, HeyGen, ElevenLabs and Google Flow. My day job as a software engineer means I pick up new tools and workflows quickly.",
   "skills": [
@@ -75,7 +77,7 @@
   "projects": [
     {
       "title": "Reels Portfolio",
-      "context": "Personal website",
+      "context": "jasonereso.xyz",
       "dates": "2026",
       "bullets": [
         "My edits presented as a Reels-style feed with likes, comments and sharing, built with Next.js and hosted on Vercel"

@@ -11,7 +11,7 @@ Last updated 2026-12-07. This note is for Jason and for any new Claude session, 
 
 ## What's done
 
-- **Live site:** https://portfolio-ruby-sigma-fl9l2i35k7.vercel.app
+- **Live site:** https://www.jasonereso.xyz
   - All 52 edits are in the feed, compressed from 3.2 GB to 426 MB (H.264, 1280 px max on the long side, up to 30 fps) and served from a public Vercel Blob store.
   - Pages: the feed `/`, single reels `/reel/<slug>`, the profile `/profile` (stats, category filter, grid, skills), the resume `/resume` with PDF and DOCX downloads, and moderation at `/admin`.
   - The database is Neon Postgres. The tables are created, and comments and likes work end to end.
@@ -79,8 +79,8 @@ These were left over from the final review and are now fixed, each with a test t
 2. Consider splitting a "Real Estate" category out of "Travel & Property" (`CATEGORIES` in `src/lib/reels.ts`), so the profile filter shows only property work.
 3. Rewrite the real estate captions and pinned comments with what Jason actually did on each (pacing, sound, handling the agent's footage). They're one-line drafts now.
 4. Post a real comment on the live site, then hide or delete it at `/admin`. This is the one flow not yet tested live.
-5. Add a nicer domain in Vercel under `Settings → Domains`, for example `jasonereso.vercel.app`.
-6. Add the profile photo as a square image at `public/avatar.jpg`, then commit and push.
+5. Done: the custom domain https://www.jasonereso.xyz is live, and the resume links to it.
+6. Done: the profile photo is in `public/avatar.jpg`, a 640 px square crop of `resume/profile_picture.jpg` (outside the repo).
 7. Review and edit the pinned comments and captions in `content/reels.source.json`. Then run `node --env-file=.env.local scripts/upload.mjs` to regenerate `reels.json`, and commit and push.
 8. Fill in real dates and results on the resume (`content/resume.creative.json`), rebuild the PDF and DOCX, and push.
 9. Delete the unused private Blob store `portfolio-blob` if it still exists.
