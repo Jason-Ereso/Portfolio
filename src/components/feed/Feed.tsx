@@ -1,10 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CommentsSheet } from './CommentsSheet';
 import { DetailsSheet } from './DetailsSheet';
+import { HireCard } from './HireCard';
 import { ReelCard } from './ReelCard';
 import { ShareSheet } from './ShareSheet';
+import { feedSlides } from './slides';
 import { EMPTY_STATS, type Reel, type StatsMap } from './types';
 import styles from './Feed.module.css';
 
@@ -12,8 +14,12 @@ type Panel = { kind: 'comments' | 'details' | 'share'; reel: Reel } | null;
 
 export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: string; photo: string | null }) {
   const scroller = useRef<HTMLDivElement>(null);
-  const startIndex = Math.max(0, reels.findIndex((r) => r.slug === startSlug));
+  // Slides are the reels plus the occasional "Hire me?" card. Indexes below count slides.
+  const slides = useMemo(() => feedSlides(reels), [reels]);
+  const startIndex = Math.max(0, slides.findIndex((s) => s.kind === 'reel' && s.reel.slug === startSlug));
   const [active, setActive] = useState(startIndex);
+  const activeSlide = slides[active];
+  const activeReel = activeSlide?.kind === 'reel' ? activeSlide.reel : undefined;
   const [muted, setMuted] = useState(true);
   const [volume, setVolume] = useState(1);
   const [stats, setStats] = useState<StatsMap>({});
@@ -54,10 +60,11 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
     return () => io.disconnect();
   }, []);
 
+  // The address follows the reel on screen. A hire card leaves it on the last reel.
   useEffect(() => {
     if (active !== startIndex) moved.current = true;
-    if (moved.current) window.history.replaceState(null, '', `/reel/${reels[active].slug}`);
-  }, [active, reels, startIndex]);
+    if (moved.current && activeReel) window.history.replaceState(null, '', `/reel/${activeReel.slug}`);
+  }, [active, activeReel, startIndex]);
 
   // Unmuting at volume 0 would stay silent, so it brings the volume back up.
   const toggleMute = useCallback(() => {
@@ -66,9 +73,9 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
   }, [muted, volume]);
 
   const goTo = useCallback((i: number) => {
-    const el = scroller.current?.children[Math.min(reels.length - 1, Math.max(0, i))] as HTMLElement | undefined;
+    const el = scroller.current?.children[Math.min(slides.length - 1, Math.max(0, i))] as HTMLElement | undefined;
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, [reels.length]);
+  }, [slides.length]);
 
   const toggleLike = useCallback(async (slug: string, only?: 'like') => {
     const prev = stats[slug] ?? EMPTY_STATS;
@@ -106,21 +113,23 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
       if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); goTo(active + 1); }
       else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); goTo(active - 1); }
       else if (e.key === 'm') toggleMute();
-      else if (e.key === 'l') toggleLike(reels[active].slug);
+      else if (e.key === 'l' && activeReel) toggleLike(activeReel.slug);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [active, goTo, panel, reels, toggleLike, toggleMute]);
+  }, [active, activeReel, goTo, panel, toggleLike, toggleMute]);
 
   return (
     <main className={styles.main}>
       <h1 className="sr-only">Reels by Jason Ereso</h1>
       <div ref={scroller} className={styles.scroller} data-positioning={positioning || undefined}>
-        {reels.map((reel, i) => (
+        {slides.map((slide, i) => slide.kind === 'hire' ? (
+          <HireCard key={slide.key} index={i} photo={photo} />
+        ) : (
           <ReelCard
-            key={reel.slug}
+            key={slide.reel.slug}
             index={i}
-            reel={reel}
+            reel={slide.reel}
             photo={photo}
             active={i === active}
             near={Math.abs(i - active) <= 2}
@@ -130,9 +139,9 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
             onVolume={(v) => { setVolume(v); setMuted(v === 0); }}
             onToggleMute={toggleMute}
             onForceMute={() => setMuted(true)}
-            stats={stats[reel.slug] ?? EMPTY_STATS}
-            onLike={(only) => toggleLike(reel.slug, only)}
-            onOpen={(kind) => setPanel({ kind, reel })}
+            stats={stats[slide.reel.slug] ?? EMPTY_STATS}
+            onLike={(only) => toggleLike(slide.reel.slug, only)}
+            onOpen={(kind) => setPanel({ kind, reel: slide.reel })}
           />
         ))}
       </div>

@@ -10,6 +10,7 @@ export const PROFILE = {
 };
 
 export const hireHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(PROFILE.hireSubject)}`;
+export const packagesHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent('Asking about your editing packages')}`;
 /** Canonical site URL for share previews: explicit setting, then Vercel's production domain. */
 export function siteUrl(env: Record<string, string | undefined> = process.env): string {
   if (env.NEXT_PUBLIC_SITE_URL) return env.NEXT_PUBLIC_SITE_URL;
