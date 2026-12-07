@@ -10,7 +10,7 @@ const reel = {
 };
 const props = {
   index: 0, reel, photo: null, active: true, near: true, preload: true, muted: false,
-  onToggleMute: vi.fn(), onForceMute: vi.fn(), stats: { likes: 0, comments: 0, liked: false }, onLike: vi.fn(), onOpen: vi.fn(),
+  onToggleMute: vi.fn(), onForceMute: vi.fn(), volume: 1, onVolume: vi.fn(), stats: { likes: 0, comments: 0, liked: false }, onLike: vi.fn(), onOpen: vi.fn(),
 };
 
 beforeEach(() => {

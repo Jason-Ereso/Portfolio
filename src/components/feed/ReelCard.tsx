@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AvatarView } from '@/components/Avatar';
 import { CommentIcon, HeartIcon, MoreIcon, PauseIcon, PlayIcon, SendIcon, SoundOffIcon, SoundOnIcon } from '@/components/icons';
 import { PROFILE, hireHref } from '@/lib/profile';
-import { compact, type Reel, type ReelStats } from './types';
+import { compact, duration, type Reel, type ReelStats } from './types';
 import styles from './ReelCard.module.css';
 
 type Props = {
@@ -15,7 +15,10 @@ type Props = {
   near: boolean;
   preload: boolean;
   muted: boolean;
+  /** Shared volume, 0 to 1. Phones ignore it (iOS fixes media volume to the hardware buttons). */
+  volume: number;
   onToggleMute: () => void;
+  onVolume: (volume: number) => void;
   /** Called when the browser refused sound and playback fell back to muted. */
   onForceMute: () => void;
   stats: ReelStats;
@@ -26,9 +29,9 @@ type Props = {
 const DOUBLE_TAP_MS = 280;
 const HOLD_MS = 220;
 
-export function ReelCard({ index, reel, photo, active, near, preload, muted, onToggleMute, onForceMute, stats, onLike, onOpen }: Props) {
+export function ReelCard({ index, reel, photo, active, near, preload, muted, volume, onToggleMute, onVolume, onForceMute, stats, onLike, onOpen }: Props) {
   const video = useRef<HTMLVideoElement>(null);
-  const [progress, setProgress] = useState(0);
+  const [time, setTime] = useState(0);
   const [paused, setPaused] = useState(false);
   const [bursts, setBursts] = useState<{ id: number; x: number; y: number }[]>([]);
   const [expanded, setExpanded] = useState(false);
@@ -41,6 +44,20 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
   useEffect(() => {
     if (video.current) video.current.muted = muted;
   }, [muted]);
+
+  useEffect(() => {
+    if (video.current) video.current.volume = volume;
+  }, [volume]);
+
+  const changeVolume = (next: number) => {
+    const v = video.current;
+    // Unmute inside the input event: browsers only allow sound to start during a user gesture.
+    if (v && next > 0 && v.muted) {
+      v.muted = false;
+      if (v.paused) start(v);
+    }
+    onVolume(next);
+  };
 
   // play() can be refused (iOS without a gesture, Low Power Mode). Fall back to muted, then to a Play button.
   const start = useCallback((v: HTMLVideoElement) => {
@@ -127,6 +144,7 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
   };
 
   const ratio = reel.width / reel.height;
+  const total = reel.duration;
   return (
     <section className={styles.slide} data-index={index} aria-label={`${reel.title} for ${reel.brand}`}>
       <div className={styles.stage} style={{ '--ratio': ratio } as React.CSSProperties}>
@@ -142,7 +160,7 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
           loop
           onPlay={() => setPaused(false)}
           onPause={(e) => setPaused(!held.current && e.currentTarget.currentTime > 0)}
-          onTimeUpdate={(e) => setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || reel.duration))}
+          onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         />
         {/* Pointer gestures only. Keyboard and screen-reader users get the labelled buttons below. */}
         <button
@@ -171,9 +189,23 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
         <button type="button" className={`${styles.mute} ${styles.pause}`} onClick={togglePause} aria-label={paused ? 'Play video' : 'Pause video'}>
           {paused ? <PlayIcon size={16} /> : <PauseIcon size={16} />}
         </button>
-        <button type="button" className={styles.mute} onClick={onToggleMute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} aria-pressed={!muted}>
-          {muted ? <SoundOffIcon size={18} /> : <SoundOnIcon size={18} />}
-        </button>
+        <div className={styles.sound}>
+          <input
+            type="range"
+            className={styles.volume}
+            min={0}
+            max={1}
+            step={0.05}
+            value={muted ? 0 : volume}
+            onChange={(e) => changeVolume(Number(e.currentTarget.value))}
+            aria-label="Volume"
+            aria-valuetext={`${Math.round((muted ? 0 : volume) * 100)}%`}
+            style={{ '--fill': `${(muted ? 0 : volume) * 100}%` } as React.CSSProperties}
+          />
+          <button type="button" className={styles.mute} onClick={onToggleMute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} aria-pressed={!muted}>
+            {muted ? <SoundOffIcon size={18} /> : <SoundOnIcon size={18} />}
+          </button>
+        </div>
 
         <div className={styles.overlay}>
           <div className={styles.byline}>
@@ -189,7 +221,23 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
           )}
           <p className={styles.audio}>{reel.brand} original audio</p>
         </div>
-        <div className={styles.progress} aria-hidden><span style={{ transform: `scaleX(${progress})` }} /></div>
+        <input
+          type="range"
+          className={styles.seek}
+          min={0}
+          max={total}
+          step={0.1}
+          value={Math.min(time, total)}
+          onChange={(e) => {
+            const t = Number(e.currentTarget.value);
+            if (video.current) video.current.currentTime = t;
+            setTime(t);
+          }}
+          aria-label="Seek"
+          aria-valuetext={`${duration(time)} of ${duration(total)}`}
+          tabIndex={active ? 0 : -1}
+          style={{ '--fill': `${(Math.min(time, total) / total) * 100}%` } as React.CSSProperties}
+        />
       </div>
 
       <div className={styles.rail}>

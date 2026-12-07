@@ -39,7 +39,7 @@ describe('C1: comments with site storage blocked', () => {
 describe('I2: autoplay refused', () => {
   const props = (over = {}) => ({
     index: 0, reel, photo: null, active: true, near: true, preload: true, muted: false,
-    onToggleMute: vi.fn(), onForceMute: vi.fn(), stats: { likes: 0, comments: 0, liked: false }, onLike: vi.fn(), onOpen: vi.fn(), ...over,
+    onToggleMute: vi.fn(), onForceMute: vi.fn(), volume: 1, onVolume: vi.fn(), stats: { likes: 0, comments: 0, liked: false }, onLike: vi.fn(), onOpen: vi.fn(), ...over,
   });
   it('falls back to muted playback when unmuted play is refused', async () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function (this: HTMLMediaElement) {

@@ -24,7 +24,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 const props = (over = {}) => ({
   index: 0, reel, photo: null, active: true, near: true, preload: true, muted: true,
-  onToggleMute: vi.fn(), onForceMute: vi.fn(), stats: { likes: 12, comments: 0, liked: false }, onLike: vi.fn(), onOpen: vi.fn(), ...over,
+  onToggleMute: vi.fn(), onForceMute: vi.fn(), volume: 1, onVolume: vi.fn(), stats: { likes: 12, comments: 0, liked: false }, onLike: vi.fn(), onOpen: vi.fn(), ...over,
 });
 
 describe('reel controls for assistive tech and mouse users', () => {

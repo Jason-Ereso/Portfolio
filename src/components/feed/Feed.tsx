@@ -15,6 +15,7 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
   const startIndex = Math.max(0, reels.findIndex((r) => r.slug === startSlug));
   const [active, setActive] = useState(startIndex);
   const [muted, setMuted] = useState(true);
+  const [volume, setVolume] = useState(1);
   const [stats, setStats] = useState<StatsMap>({});
   const [panel, setPanel] = useState<Panel>(null);
   const moved = useRef(false);
@@ -58,6 +59,12 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
     if (moved.current) window.history.replaceState(null, '', `/reel/${reels[active].slug}`);
   }, [active, reels, startIndex]);
 
+  // Unmuting at volume 0 would stay silent, so it brings the volume back up.
+  const toggleMute = useCallback(() => {
+    if (muted && volume === 0) setVolume(1);
+    setMuted((m) => !m);
+  }, [muted, volume]);
+
   const goTo = useCallback((i: number) => {
     const el = scroller.current?.children[Math.min(reels.length - 1, Math.max(0, i))] as HTMLElement | undefined;
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -98,12 +105,12 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
       if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
       if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); goTo(active + 1); }
       else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); goTo(active - 1); }
-      else if (e.key === 'm') setMuted((m) => !m);
+      else if (e.key === 'm') toggleMute();
       else if (e.key === 'l') toggleLike(reels[active].slug);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [active, goTo, panel, reels, toggleLike]);
+  }, [active, goTo, panel, reels, toggleLike, toggleMute]);
 
   return (
     <main className={styles.main}>
@@ -119,7 +126,9 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
             near={Math.abs(i - active) <= 2}
             preload={i === active || i === active + 1}
             muted={muted}
-            onToggleMute={() => setMuted((m) => !m)}
+            volume={volume}
+            onVolume={(v) => { setVolume(v); setMuted(v === 0); }}
+            onToggleMute={toggleMute}
             onForceMute={() => setMuted(true)}
             stats={stats[reel.slug] ?? EMPTY_STATS}
             onLike={(only) => toggleLike(reel.slug, only)}

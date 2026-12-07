@@ -64,7 +64,60 @@
   background: rgb(23 20 31 / 0.55);
   cursor: pointer;
 }
-.mute.pause { right: 56px; }
+.mute.pause { right: auto; left: 14px; }
+
+/* Sound: mute button, with a volume slider that slides out on hover where a mouse is used.
+   Phones fix media volume to the hardware buttons, so they only get the mute button. */
+.sound {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 17px;
+  transition: background 160ms var(--ease-out);
+}
+.sound .mute { position: static; }
+.volume {
+  --fill: 100%;
+  width: 0;
+  opacity: 0;
+  margin: 0;
+  height: 34px;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: width 180ms var(--ease-out), opacity 120ms linear, margin 180ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sound:hover, .sound:focus-within { background: rgb(23 20 31 / 0.55); }
+  .sound:hover .volume, .sound:focus-within .volume { width: 84px; opacity: 1; margin-left: 12px; }
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .volume { display: none; }
+}
+.volume::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--paper) var(--fill), rgb(243 238 230 / 0.28) var(--fill));
+}
+.volume::-moz-range-track { height: 4px; border-radius: 2px; background: rgb(243 238 230 / 0.28); }
+.volume::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--paper); }
+.volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 0;
+}
+.volume::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 0; }
+
 .flash, .play {
   position: absolute;
   z-index: 2;
@@ -143,21 +196,46 @@
 }
 .audio { margin: 8px 0 0; font-size: 13px; color: rgb(243 238 230 / 0.8); }
 
-.progress {
+.seek {
+  --fill: 0%;
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  touch-action: none;
+}
+.seek::-webkit-slider-runnable-track {
   height: 3px;
-  background: rgb(243 238 230 / 0.18);
+  background: linear-gradient(to right, var(--marigold) var(--fill), rgb(243 238 230 / 0.18) var(--fill));
+  transition: height 120ms var(--ease-out);
 }
-.progress span {
-  display: block;
-  height: 100%;
+.seek::-moz-range-track { height: 3px; background: rgb(243 238 230 / 0.18); }
+.seek::-moz-range-progress { height: 3px; background: var(--marigold); }
+.seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 50%;
   background: var(--marigold);
-  transform-origin: left;
+  border: 0;
+  opacity: 0;
+  transition: opacity 120ms linear;
 }
+.seek::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--marigold); border: 0; opacity: 0; }
+.seek:hover::-webkit-slider-runnable-track, .seek:focus-visible::-webkit-slider-runnable-track, .seek:active::-webkit-slider-runnable-track { height: 5px; }
+.seek:hover::-webkit-slider-thumb, .seek:focus-visible::-webkit-slider-thumb, .seek:active::-webkit-slider-thumb { opacity: 1; margin-top: -3.5px; }
+.seek:hover::-moz-range-thumb, .seek:focus-visible::-moz-range-thumb, .seek:active::-moz-range-thumb { opacity: 1; }
+.seek:focus-visible { outline: none; }
+.seek:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgb(245 184 46 / 0.4); }
 
 .rail {
   position: absolute;
