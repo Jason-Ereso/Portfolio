@@ -1,5 +1,18 @@
 [
   {
+    "slug": "modern-home-walkthrough",
+    "brand": "Real Estate",
+    "title": "Modern Home Walkthrough",
+    "category": "travel",
+    "caption": "Sample real estate edit, 16:9, cut from Pexels stock footage.",
+    "pinned": "A sample listing video I cut to show my real estate style: the patio first, then a walk through the kitchen, baths, bar and dining room, ending on the title card. Every clip is Pexels stock footage; the edit is mine.",
+    "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/modern-home-walkthrough-2e3e5c6801.mp4",
+    "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/modern-home-walkthrough-916b131f83.jpg",
+    "width": 1280,
+    "height": 720,
+    "duration": 71.8
+  },
+  {
     "slug": "property-tour",
     "brand": "Real Estate",
     "title": "Property Tour",
