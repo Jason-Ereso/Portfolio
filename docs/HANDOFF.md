@@ -15,7 +15,7 @@ Last updated 2026-12-04. This note is for Jason and for any new Claude session, 
   - All 52 edits are in the feed, compressed from 3.2 GB to 426 MB (H.264, 1280 px max on the long side, up to 30 fps) and served from a public Vercel Blob store.
   - Pages: the feed `/`, single reels `/reel/<slug>`, the profile `/profile` (stats, category filter, grid, skills), the resume `/resume` with PDF and DOCX downloads, and moderation at `/admin`.
   - The database is Neon Postgres. The tables are created, and comments and likes work end to end.
-- **Code:** https://github.com/Jason-Ereso/Portfolio, branch `main`. All 68 tests pass, and lint and the build are clean.
+- **Code:** https://github.com/Jason-Ereso/Portfolio, branch `main`. All 80 tests pass, and lint and the build are clean.
 - **Resume:**
   - The public copy (no phone number) is at `public/resume/`.
   - The private copy, with his phone number, is at `F:\Projects\Portfolio\resume\creative\`. It's on Jason's PC only.
@@ -38,19 +38,21 @@ He should check these.
 - The profile says "editing since 2022" rather than a computed number of years.
 - The resume lists editing as "2022 – Present, part-time" with no months or metrics. Jason said real dates can come later.
 
-## Known small issues, left for later
+## Small issues fixed on 2026-12-07
 
-- A garbled `/reel/%E0...` URL gives a 500 instead of a 404, because `decodeURIComponent` isn't wrapped in the proxy.
-- A like request that fails can overwrite a newer like state.
-- `/admin` returns a 500 on malformed JSON.
-- If `IP_SALT` is missing, the site doesn't refuse to run. It also trusts the first `x-forwarded-for` entry.
+These were left over from the final review and are now fixed, each with a test that failed first:
+
+- A garbled `/reel/%E0...` link now gives a 404 instead of a 500.
+- A slow like request that finishes late can no longer overwrite a newer like or unlike.
+- `/admin` returns a 400 instead of a 500 for malformed JSON or a bad comment id.
+- In production, commenting and liking return a 503 when `IP_SALT` is missing, instead of storing unsalted IP hashes. The client IP now comes from Vercel's own `x-vercel-forwarded-for` header first.
 - Accessibility:
-  - There's no visible pause control for mouse users.
-  - Two controls are both labelled "Turn sound on".
-  - The like count isn't read out on the like button.
-  - The comment sheets don't keep keyboard focus inside them.
-- No test checks that every link in `reels.json` uses `https://` before a deploy.
-- Opening a shared reel link can briefly show the first reel before jumping to the right one.
+  - There's a visible pause/play button next to the sound button.
+  - Screen readers now hear only one "Turn sound on" control, because the gesture surface is hidden from them.
+  - The like button reads its count, for example "Like, 12 likes".
+  - Tab stays inside open sheets.
+- A Vercel build now fails if `content/reels.json` still has local `/media` paths (`src/lib/manifest.ts`).
+- Shared reel links stay hidden until they've jumped to the right reel, so the first reel no longer flashes.
 
 ## Next steps
 

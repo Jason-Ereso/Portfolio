@@ -64,6 +64,7 @@
   background: rgb(23 20 31 / 0.55);
   cursor: pointer;
 }
+.mute.pause { right: 56px; }
 .flash, .play {
   position: absolute;
   z-index: 2;

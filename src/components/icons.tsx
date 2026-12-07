@@ -39,6 +39,9 @@ export const SoundOffIcon = (p: P) => (
 export const PlayIcon = (p: P) => (
   <svg {...base(p)} fill="currentColor" stroke="none"><path d="M8 5.5v13l10.5-6.5z" /></svg>
 );
+export const PauseIcon = (p: P) => (
+  <svg {...base(p)} fill="currentColor" stroke="none"><rect x="6.5" y="5.5" width="4" height="13" rx="1" /><rect x="13.5" y="5.5" width="4" height="13" rx="1" /></svg>
+);
 export const CloseIcon = (p: P) => (
   <svg {...base(p)}><path d="M6 6l12 12M18 6 6 18" /></svg>
 );

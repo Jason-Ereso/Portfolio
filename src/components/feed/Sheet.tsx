@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react';
 import { CloseIcon } from '@/components/icons';
 import styles from './Sheet.module.css';
 
+const FOCUSABLE = 'a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])';
+
 /** Bottom sheet on phones, right-hand panel on desktop. */
 export function Sheet({ title, onClose, children, footer }: { title: string; onClose: () => void; children: React.ReactNode; footer?: React.ReactNode }) {
   const panel = useRef<HTMLDivElement>(null);
@@ -13,7 +15,17 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     panel.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { close.current(); return; }
+      if (e.key !== 'Tab' || !panel.current) return;
+      // Keep Tab inside the dialog: wrap from the last control to the first and back.
+      const items = Array.from(panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => !el.hasAttribute('disabled'));
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey && (at === first || at === panel.current)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+    };
     window.addEventListener('keydown', onKey);
     return () => { window.removeEventListener('keydown', onKey); opener?.focus(); };
   }, []);

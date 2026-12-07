@@ -30,7 +30,7 @@ describe('ReelCard', () => {
   it('like button calls onLike and reflects state', () => {
     const p = props();
     render(<ReelCard {...p} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Like' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Like, 3 likes' }));
     expect(p.onLike).toHaveBeenCalledOnce();
   });
   it('counts the pinned comment', () => {

@@ -12,3 +12,5 @@
   .main { margin-left: var(--rail-w); }
   .scroller { height: 100dvh; }
 }
+
+.scroller[data-positioning] { visibility: hidden; }

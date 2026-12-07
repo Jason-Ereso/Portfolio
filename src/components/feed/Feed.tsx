@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CommentsSheet } from './CommentsSheet';
 import { DetailsSheet } from './DetailsSheet';
 import { ReelCard } from './ReelCard';
@@ -18,15 +18,21 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
   const [stats, setStats] = useState<StatsMap>({});
   const [panel, setPanel] = useState<Panel>(null);
   const moved = useRef(false);
+  // A deep link renders hidden until it has scrolled to its reel, so the first reel never flashes.
+  const [positioning, setPositioning] = useState(startIndex > 0);
+  const likeSeq = useRef<Record<string, number>>({});
 
   useEffect(() => {
     fetch('/api/stats').then((r) => (r.ok ? r.json() : {})).then(setStats).catch(() => {});
   }, []);
 
-  // Jump to a deep-linked reel before the first paint the user can see.
-  useEffect(() => {
-    const el = scroller.current?.children[startIndex] as HTMLElement | undefined;
-    if (startIndex > 0) el?.scrollIntoView({ block: 'start' });
+  // Jump to a deep-linked reel before the browser paints, then reveal the feed.
+  useLayoutEffect(() => {
+    if (startIndex === 0) return;
+    (scroller.current?.children[startIndex] as HTMLElement | undefined)?.scrollIntoView({ block: 'start' });
+    // Revealing after the jump is the point of a layout effect: it lands before the browser paints.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPositioning(false);
   }, [startIndex]);
 
   // Play whichever reel is mostly on screen.
@@ -61,6 +67,10 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
     const prev = stats[slug] ?? EMPTY_STATS;
     const want = only === 'like' ? true : !prev.liked;
     if (want === prev.liked) return;
+    // Only the newest request for a reel may write its result; a slower earlier one is ignored.
+    const seq = (likeSeq.current[slug] ?? 0) + 1;
+    likeSeq.current[slug] = seq;
+    const latest = () => likeSeq.current[slug] === seq;
     setStats((s) => ({ ...s, [slug]: { ...prev, liked: want, likes: Math.max(0, prev.likes + (want ? 1 : -1)) } }));
     const send = () => fetch(`/api/reels/${slug}/like`, {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ liked: want }),
@@ -69,9 +79,9 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
       let data = await send();
       if (data.needsCookie) data = await send(); // first request just issued the visitor cookie
       if (data.needsCookie) throw new Error('cookies blocked');
-      setStats((s) => ({ ...s, [slug]: { ...(s[slug] ?? EMPTY_STATS), liked: data.liked, likes: data.count } }));
+      if (latest()) setStats((s) => ({ ...s, [slug]: { ...(s[slug] ?? EMPTY_STATS), liked: data.liked, likes: data.count } }));
     } catch {
-      setStats((s) => ({ ...s, [slug]: prev }));
+      if (latest()) setStats((s) => ({ ...s, [slug]: prev }));
     }
   }, [stats]);
 
@@ -98,7 +108,7 @@ export function Feed({ reels, startSlug, photo }: { reels: Reel[]; startSlug?: s
   return (
     <main className={styles.main}>
       <h1 className="sr-only">Reels by Jason Ereso</h1>
-      <div ref={scroller} className={styles.scroller}>
+      <div ref={scroller} className={styles.scroller} data-positioning={positioning || undefined}>
         {reels.map((reel, i) => (
           <ReelCard
             key={reel.slug}

@@ -6,7 +6,15 @@ const SLUGS = new Set((manifest as { slug: string }[]).map((r) => r.slug));
 
 export const config = { matcher: '/reel/:slug' };
 
+function slugOf(pathname: string): string | null {
+  try {
+    return decodeURIComponent(pathname.split('/')[2] ?? '');
+  } catch {
+    return null; // malformed percent-encoding, e.g. /reel/%E0%A4%A
+  }
+}
+
 export function proxy(request: NextRequest) {
-  const slug = decodeURIComponent(request.nextUrl.pathname.split('/')[2] ?? '');
-  if (!SLUGS.has(slug)) return NextResponse.rewrite(new URL('/reel-not-found', request.url));
+  const slug = slugOf(request.nextUrl.pathname);
+  if (slug === null || !SLUGS.has(slug)) return NextResponse.rewrite(new URL('/reel-not-found', request.url));
 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AvatarView } from '@/components/Avatar';
-import { CommentIcon, HeartIcon, MoreIcon, PlayIcon, SendIcon, SoundOffIcon, SoundOnIcon } from '@/components/icons';
+import { CommentIcon, HeartIcon, MoreIcon, PauseIcon, PlayIcon, SendIcon, SoundOffIcon, SoundOnIcon } from '@/components/icons';
 import { PROFILE, hireHref } from '@/lib/profile';
 import { compact, type Reel, type ReelStats } from './types';
 import styles from './ReelCard.module.css';
@@ -96,7 +96,7 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
 
   const onTap = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (held.current) { held.current = false; return; }
-    if (e.detail === 0) return; // keyboard activation handled in onKeyDown
+    if (e.detail === 0) return; // not a pointer tap; the surface isn't keyboard-reachable
     if (tapTimer.current) {
       window.clearTimeout(tapTimer.current);
       tapTimer.current = undefined;
@@ -141,15 +141,13 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
           onPause={(e) => setPaused(!held.current && e.currentTarget.currentTime > 0)}
           onTimeUpdate={(e) => setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || reel.duration))}
         />
+        {/* Pointer gestures only. Keyboard and screen-reader users get the labelled buttons below. */}
         <button
           type="button"
           className={styles.tap}
-          aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+          tabIndex={-1}
+          aria-hidden
           onClick={onTap}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') { e.preventDefault(); toggleSoundNow(); }
-            if (e.key === ' ') { e.preventDefault(); togglePause(); }
-          }}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
@@ -167,6 +165,9 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
         {bursts.map((b) => (
           <span key={b.id} className={styles.burst} style={{ left: b.x, top: b.y }} aria-hidden><HeartIcon filled size={96} /></span>
         ))}
+        <button type="button" className={`${styles.mute} ${styles.pause}`} onClick={togglePause} aria-label={paused ? 'Play video' : 'Pause video'}>
+          {paused ? <PlayIcon size={16} /> : <PauseIcon size={16} />}
+        </button>
         <button type="button" className={styles.mute} onClick={onToggleMute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} aria-pressed={!muted}>
           {muted ? <SoundOffIcon size={18} /> : <SoundOnIcon size={18} />}
         </button>
@@ -189,7 +190,7 @@ export function ReelCard({ index, reel, photo, active, near, preload, muted, onT
       </div>
 
       <div className={styles.rail}>
-        <button type="button" className={`${styles.action} ${stats.liked ? styles.liked : ''}`} onClick={() => onLike()} aria-pressed={stats.liked} aria-label={stats.liked ? 'Unlike' : 'Like'}>
+        <button type="button" className={`${styles.action} ${stats.liked ? styles.liked : ''}`} onClick={() => onLike()} aria-pressed={stats.liked} aria-label={`Like, ${stats.likes} ${stats.likes === 1 ? 'like' : 'likes'}`}>
           <HeartIcon filled={stats.liked} />
           <span>{compact(stats.likes)}</span>
         </button>

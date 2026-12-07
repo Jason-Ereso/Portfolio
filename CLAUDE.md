@@ -26,7 +26,7 @@ Jason is a software engineer who edits video part-time (2022 to present). The si
 
 ```bash
 npm run dev        # local dev; without DATABASE_URL, likes and comments show as offline
-npm test           # 68 tests: unit, API, components, Postgres via PGlite
+npm test           # 80 tests: unit, API, components, Postgres via PGlite
 npm run lint
 npm run build
 node --env-file=.env.local scripts/migrate.mjs     # apply db/schema.sql to Neon

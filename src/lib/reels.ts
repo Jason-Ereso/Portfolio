@@ -1,4 +1,5 @@
 import manifest from '../../content/reels.json';
+import { assertHosted } from './manifest';
 
 export type Category = 'ads' | 'ugc' | 'ai' | 'travel' | 'talking-head';
 export interface Reel {
@@ -19,6 +20,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 export const GENERIC_BRANDS = ['E-commerce', 'Talking Head', 'AI Production', 'Real Estate', 'Aesthetic Clinic', 'Pest Control Service'];
 
 const reels = manifest as Reel[];
+assertHosted(reels);
 const bySlug = new Map(reels.map((r) => [r.slug, r]));
 
 export const getReels = (): Reel[] => reels;
