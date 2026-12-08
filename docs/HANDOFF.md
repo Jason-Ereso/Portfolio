@@ -65,6 +65,10 @@ These were left over from the final review and are now fixed, each with a test t
   - The 9 zips are the Drive downloads of the same folders. The Drive zip lists an empty `CLIENT 22_ Jennalyn` folder, so no Client 22 video was ever downloaded.
 - **Graphify** is connected to this repo for code questions (see `CLAUDE.md`).
 
+## Parked reels (bring back later)
+
+On 2026-12-08 Jason hid 16 reels "for now" and asked to be reminded to bring them back: `madlocal-test`, `ai-sample-1` to `-3`, `ecom-sample-2`, `-3`, `-4`, `-7`, `-8`, `talking-head-1` to `-4`, `-6`, `-7` and `talking-head-short-5`. They are saved with their original positions in `content/reels.parked.json`; the videos are still in Blob, so restoring is a JSON move and a push. The AI-Made and Talking Head highlights disappear from the profile while they are parked and come back with them.
+
 ## Open questions for Jason
 
 1. ~~Confirm the credit for `cinematic-real-estate`.~~ Removed from the site on 2026-12-08 at Jason's request, together with `real-estate-montage` (52 reels now). Their Blob files were left in place.

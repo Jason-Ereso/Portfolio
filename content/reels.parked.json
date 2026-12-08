@@ -1,0 +1,389 @@
+{
+  "note": "Reels hidden from the site on 2026-12-08 at Jason's request, to be brought back later. To restore one: put `source` back in reels.source.json and `hosted` back in reels.json, right after the reel named in `after` (same position in both files). The videos are still in Blob storage.",
+  "reels": [
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "madlocal-test",
+        "brand": "MadLocal",
+        "title": "Editing Test",
+        "category": "ads",
+        "caption": "Editing test for MadLocal, widescreen.",
+        "pinned": "A widescreen editing test for MadLocal."
+      },
+      "hosted": {
+        "slug": "madlocal-test",
+        "brand": "MadLocal",
+        "title": "Editing Test",
+        "category": "ads",
+        "caption": "Editing test for MadLocal, widescreen.",
+        "pinned": "A widescreen editing test for MadLocal.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/madlocal-test-a3f1b558cd.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/madlocal-test-08b865a3e6.jpg",
+        "width": 1280,
+        "height": 720,
+        "duration": 101.6
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "ai-sample-1",
+        "brand": "AI Production",
+        "title": "AI Sample 1",
+        "category": "ai",
+        "caption": "AI-generated ad.",
+        "pinned": "Produced with AI generation tools, then edited for pacing and sound like any other spot."
+      },
+      "hosted": {
+        "slug": "ai-sample-1",
+        "brand": "AI Production",
+        "title": "AI Sample 1",
+        "category": "ai",
+        "caption": "AI-generated ad.",
+        "pinned": "Produced with AI generation tools, then edited for pacing and sound like any other spot.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ai-sample-1-aaa14491a6.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ai-sample-1-03dd586e2b.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 73
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "ai-sample-2",
+        "brand": "AI Production",
+        "title": "AI Sample 2",
+        "category": "ai",
+        "caption": "AI-generated health explainer.",
+        "pinned": "AI-generated visuals and voice, assembled and paced by hand into a longer explainer."
+      },
+      "hosted": {
+        "slug": "ai-sample-2",
+        "brand": "AI Production",
+        "title": "AI Sample 2",
+        "category": "ai",
+        "caption": "AI-generated health explainer.",
+        "pinned": "AI-generated visuals and voice, assembled and paced by hand into a longer explainer.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ai-sample-2-0cdf47b452.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ai-sample-2-e13f1fd796.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 182.3
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "ai-sample-3",
+        "brand": "AI Production",
+        "title": "AI Sample 3",
+        "category": "ai",
+        "caption": "AI-generated ad.",
+        "pinned": "AI-generated visuals with a real edit on top: hook, rhythm, captions, sound."
+      },
+      "hosted": {
+        "slug": "ai-sample-3",
+        "brand": "AI Production",
+        "title": "AI Sample 3",
+        "category": "ai",
+        "caption": "AI-generated ad.",
+        "pinned": "AI-generated visuals with a real edit on top: hook, rhythm, captions, sound.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ai-sample-3-06397398a1.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ai-sample-3-6571a50042.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 83
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "ecom-sample-2",
+        "brand": "E-commerce",
+        "title": "Performing Ad 2",
+        "category": "ads",
+        "caption": "E-commerce ad.",
+        "pinned": "From my set of e-commerce ads. Short, hook-first, captioned for sound-off viewing."
+      },
+      "hosted": {
+        "slug": "ecom-sample-2",
+        "brand": "E-commerce",
+        "title": "Performing Ad 2",
+        "category": "ads",
+        "caption": "E-commerce ad.",
+        "pinned": "From my set of e-commerce ads. Short, hook-first, captioned for sound-off viewing.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ecom-sample-2-11a3bc68c4.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ecom-sample-2-0666eab1f0.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 21.7
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "ecom-sample-3",
+        "brand": "E-commerce",
+        "title": "Performing Ad 3",
+        "category": "ads",
+        "caption": "E-commerce ad.",
+        "pinned": "20 seconds, one product, one reason to tap."
+      },
+      "hosted": {
+        "slug": "ecom-sample-3",
+        "brand": "E-commerce",
+        "title": "Performing Ad 3",
+        "category": "ads",
+        "caption": "E-commerce ad.",
+        "pinned": "20 seconds, one product, one reason to tap.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ecom-sample-3-fffee17d52.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ecom-sample-3-22b5ac0e2d.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 20.2
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "ecom-sample-4",
+        "brand": "E-commerce",
+        "title": "Performing Ad 4",
+        "category": "ads",
+        "caption": "E-commerce ad.",
+        "pinned": "E-commerce ad from the performing set."
+      },
+      "hosted": {
+        "slug": "ecom-sample-4",
+        "brand": "E-commerce",
+        "title": "Performing Ad 4",
+        "category": "ads",
+        "caption": "E-commerce ad.",
+        "pinned": "E-commerce ad from the performing set.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ecom-sample-4-3736933a99.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ecom-sample-4-9be5bf7d75.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 40.4
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "ecom-sample-7",
+        "brand": "E-commerce",
+        "title": "Performing Ad 7",
+        "category": "ads",
+        "caption": "E-commerce ad.",
+        "pinned": "A longer e-commerce spot that walks through the product's features."
+      },
+      "hosted": {
+        "slug": "ecom-sample-7",
+        "brand": "E-commerce",
+        "title": "Performing Ad 7",
+        "category": "ads",
+        "caption": "E-commerce ad.",
+        "pinned": "A longer e-commerce spot that walks through the product's features.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ecom-sample-7-c30990516d.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ecom-sample-7-211fb8e0cc.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 75.4
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "ecom-sample-8",
+        "brand": "E-commerce",
+        "title": "Performing Ad 8",
+        "category": "ads",
+        "caption": "E-commerce ad.",
+        "pinned": "E-commerce ad from the performing set."
+      },
+      "hosted": {
+        "slug": "ecom-sample-8",
+        "brand": "E-commerce",
+        "title": "Performing Ad 8",
+        "category": "ads",
+        "caption": "E-commerce ad.",
+        "pinned": "E-commerce ad from the performing set.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ecom-sample-8-6692bf9915.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/ecom-sample-8-2c74a3f3a0.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 68.7
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "talking-head-1",
+        "brand": "Talking Head",
+        "title": "Talking Head 1",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "Talking-head edit: jump cuts, captions and punch-ins to keep a single speaker moving."
+      },
+      "hosted": {
+        "slug": "talking-head-1",
+        "brand": "Talking Head",
+        "title": "Talking Head 1",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "Talking-head edit: jump cuts, captions and punch-ins to keep a single speaker moving.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-1-4850dd82b4.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-1-e079685a6e.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 67.4
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "talking-head-2",
+        "brand": "Talking Head",
+        "title": "Talking Head 2",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "Talking-head short with motion captions."
+      },
+      "hosted": {
+        "slug": "talking-head-2",
+        "brand": "Talking Head",
+        "title": "Talking Head 2",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "Talking-head short with motion captions.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-2-a2d54641dc.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-2-88bad512db.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 45.7
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "talking-head-3",
+        "brand": "Talking Head",
+        "title": "Talking Head 3",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "A longer talking-head piece, trimmed to hold attention past the first minute."
+      },
+      "hosted": {
+        "slug": "talking-head-3",
+        "brand": "Talking Head",
+        "title": "Talking Head 3",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "A longer talking-head piece, trimmed to hold attention past the first minute.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-3-82a1210dd6.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-3-6d6f9cc95a.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 87.1
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "talking-head-4",
+        "brand": "Talking Head",
+        "title": "Talking Head 4",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "16 seconds. Talking-head short."
+      },
+      "hosted": {
+        "slug": "talking-head-4",
+        "brand": "Talking Head",
+        "title": "Talking Head 4",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "16 seconds. Talking-head short.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-4-55a0db1462.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-4-144cad5b95.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 16.4
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "talking-head-6",
+        "brand": "Talking Head",
+        "title": "Talking Head 6",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "Talking-head short."
+      },
+      "hosted": {
+        "slug": "talking-head-6",
+        "brand": "Talking Head",
+        "title": "Talking Head 6",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "Talking-head short.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-6-4caa8b455a.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-6-f5b172320b.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 19.8
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "talking-head-7",
+        "brand": "Talking Head",
+        "title": "Talking Head 7",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "Talking-head short."
+      },
+      "hosted": {
+        "slug": "talking-head-7",
+        "brand": "Talking Head",
+        "title": "Talking Head 7",
+        "category": "talking-head",
+        "caption": "Talking-head short.",
+        "pinned": "Talking-head short.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-7-a77de09d42.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-7-a29b2e4657.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 54.7
+      }
+    },
+    {
+      "after": "ureshii-gluta-script-8",
+      "source": {
+        "slug": "talking-head-short-5",
+        "brand": "Talking Head",
+        "title": "Short Form 5",
+        "category": "talking-head",
+        "caption": "Short-form talking head.",
+        "pinned": "Short-form talking head."
+      },
+      "hosted": {
+        "slug": "talking-head-short-5",
+        "brand": "Talking Head",
+        "title": "Short Form 5",
+        "category": "talking-head",
+        "caption": "Short-form talking head.",
+        "pinned": "Short-form talking head.",
+        "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-short-5-a240f24daa.mp4",
+        "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/talking-head-short-5-fa617fd0e3.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 25.4
+      }
+    }
+  ]
+}

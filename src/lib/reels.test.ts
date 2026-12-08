@@ -1,3 +1,4 @@
+import parked from '../../content/reels.parked.json';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -6,7 +7,7 @@ import { CATEGORIES, getReel, getReels } from './reels';
 describe('reel manifest', () => {
   const reels = getReels();
   it('has reels with unique slugs', () => {
-    expect(reels.length).toBeGreaterThan(40);
+    expect(reels.length).toBeGreaterThan(30); // 16 more are parked in content/reels.parked.json
     expect(new Set(reels.map((r) => r.slug)).size).toBe(reels.length);
   });
   it('points every reel at hosted media', () => {
@@ -43,4 +44,16 @@ describe('reel manifest', () => {
   // Jason's request: the highlight reel with his name always opens the feed. New reels go after it.
   it('opens the feed with the real estate highlights reel', () => expect(reels[0].slug).toBe('real-estate-highlights'));
   it('returns undefined for unknown slugs', () => expect(getReel('nope')).toBeUndefined());
+});
+
+describe('parked reels', () => {
+  it('stay off the site but can be put back where they were', () => {
+    const live = new Set(getReels().map((r) => r.slug));
+    for (const p of parked.reels) {
+      expect(live.has(p.source.slug)).toBe(false);
+      expect(p.hosted.slug).toBe(p.source.slug);
+      expect(p.hosted.src).toMatch(/^https:\/\/.+\.mp4$/);
+      if (p.after) expect(live.has(p.after) || parked.reels.some((q) => q.source.slug === p.after)).toBe(true);
+    }
+  });
 });
