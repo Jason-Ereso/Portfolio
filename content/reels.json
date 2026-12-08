@@ -39,19 +39,6 @@
     "duration": 42.4
   },
   {
-    "slug": "real-estate-montage",
-    "brand": "Real Estate",
-    "title": "Real Estate Montage",
-    "category": "travel",
-    "caption": "Vertical property montage.",
-    "pinned": "Property montage edited for vertical.",
-    "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/real-estate-montage-223b10b7f4.mp4",
-    "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/real-estate-montage-ed4ff68246.jpg",
-    "width": 720,
-    "height": 1280,
-    "duration": 50
-  },
-  {
     "slug": "rc-north-pad-villas",
     "brand": "R&C North Pad",
     "title": "2 Villa Options",
@@ -63,19 +50,6 @@
     "width": 1080,
     "height": 1080,
     "duration": 40
-  },
-  {
-    "slug": "cinematic-real-estate",
-    "brand": "Real Estate",
-    "title": "Cinematic Real Estate",
-    "category": "travel",
-    "caption": "Cinematic real estate film, Sony FX3 footage.",
-    "pinned": "A widescreen real estate film shot on a Sony FX3, cut to music.",
-    "src": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/cinematic-real-estate-7a0ec7a250.mp4",
-    "poster": "https://0bekyzv9e1j64gku.public.blob.vercel-storage.com/reels/cinematic-real-estate-7ce28e5071.jpg",
-    "width": 1280,
-    "height": 720,
-    "duration": 79.2
   },
   {
     "slug": "yumchi-saan-mo-nabili",

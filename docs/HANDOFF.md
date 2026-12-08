@@ -67,7 +67,7 @@ These were left over from the final review and are now fixed, each with a test t
 
 ## Open questions for Jason
 
-1. Confirm the source and editing credit for `cinematic-real-estate` before featuring it in real estate applications. It's 4th in the feed until then.
+1. ~~Confirm the credit for `cinematic-real-estate`.~~ Removed from the site on 2026-12-08 at Jason's request, together with `real-estate-montage` (52 reels now). Their Blob files were left in place.
 2. Is Monneth `V3 Product Showcase` a separate edit worth adding as reel 53?
 3. Did Client 22 have edits? If so, download them from Drive.
 4. Should `ai-sample-1` also be labelled as a performing e-commerce ad?
