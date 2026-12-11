@@ -10,6 +10,7 @@ Jason is a software engineer who edits video part-time (2022 to present). The si
 - Repo: https://github.com/Jason-Ereso/Portfolio (branch `main`; every push to `main` deploys to production)
 - Design spec: `docs/superpowers/specs/2026-12-04-reels-portfolio-design.md`
 - Build plan: `docs/superpowers/plans/2026-12-04-reels-portfolio.md`
+- Hire card spec and plan: `docs/superpowers/specs/2026-12-08-hire-card-design.md`, `docs/superpowers/plans/2026-12-08-hire-card.md`
 - What's done and what's next: `docs/HANDOFF.md`
 
 ## Stack
@@ -26,7 +27,7 @@ Jason is a software engineer who edits video part-time (2022 to present). The si
 
 ```bash
 npm run dev        # local dev; without DATABASE_URL, likes and comments show as offline
-npm test           # 80 tests: unit, API, components, Postgres via PGlite
+npm test           # unit, API, components, Postgres via PGlite
 npm run lint
 npm run build
 node --env-file=.env.local scripts/migrate.mjs     # apply db/schema.sql to Neon
@@ -40,17 +41,21 @@ Run `npm test`, `npm run lint` and `npm run build` before any commit. Fixing a b
 
 ## Where things live
 
-- `content/reels.source.json`: the list of reels, in display order (slug, brand, title, category, caption, pinned comment). Edit it, then run `upload.mjs` again to regenerate `content/reels.json`, which is generated. Don't hand-edit `reels.json`. Reordering only changes `reels.json`'s order: blobs are named by content hash, so nothing is re-uploaded.
+- `content/reels.source.json`: the list of live reels (36), in display order (slug, brand, title, category, caption, pinned comment). Edit it, then run `upload.mjs` again to regenerate `content/reels.json`, which is generated. Don't hand-edit `reels.json`. Reordering only changes `reels.json`'s order: blobs are named by content hash, so nothing is re-uploaded.
+- `content/reels.parked.json`: 16 reels hidden from the site for now. Each entry has `after` (the reel it followed), `source` (its `reels.source.json` entry) and `hosted` (its `reels.json` entry, with Blob URLs). How to restore one is in the file's `note` and in HANDOFF. A test in `src/lib/reels.test.ts` checks that parked reels stay off the site and can be put back.
 - `content/resume.creative.json`: resume data, used by both `/resume` and the PDF/DOCX builder.
-- `src/lib/profile.ts`: name, handle, bio, email, LinkedIn.
+- `src/lib/profile.ts`: name, handle, bio, email, LinkedIn, and the `mailto:` links for hiring (`hireHref`) and packages (`packagesHref`).
 - `src/lib/moderation.ts` and `src/lib/words-fil.ts`: the comment filter.
 - `src/lib/db.ts`: all SQL.
 - `src/lib/visitor.ts`: visitor cookies (`vid` for likes, `vanon` for the generated anonymous name) and the IP hash.
 - `src/lib/request.ts`: `guardWrite` (JSON only, same origin only).
 - `src/proxy.ts`: returns a 404 for unknown `/reel/<slug>`. A streamed page has already sent its 200 before `notFound()` runs, so the check has to happen here.
 - `src/components/feed/`: the feed, the reel card, and the comment, share and details sheets.
+  - `ReelCard.tsx`: the volume slider (slides out of the sound button on hover, mouse devices only; one volume shared across reels, 0 mutes) and the seek bar (click or drag, arrow keys when focused).
+  - `slides.ts` and `HireCard.tsx`: the "Need edits like these?" card, placed after reel 4 and then after every 8 more, never last. It has Email me, Ask about packages (no prices) and Download resume. While it's on screen no reel plays and the URL doesn't change.
 - `src/app/admin`: comment moderation, protected by `ADMIN_TOKEN`.
 - `public/avatar.jpg`: the profile photo, a 640 px square crop of Jason's headshot. Deleting it brings back the "JE" monogram.
+- `.claude/agents/`: project subagents for Claude Code (code-reviewer, planner, test-writer, security-auditor, docs-writer).
 - On Jason's PC the repo is `F:\Projects\Portfolio\reels-portfolio`. The source videos are in the sibling folder `F:\Projects\Portfolio\video-photo editor portoflio` (the misspelling is the real folder name). `content/sources.local.json` maps each slug to its source file there.
 
 ## Rules Jason set, and decisions made with him
@@ -60,9 +65,8 @@ Run `npm test`, `npm run lint` and `npm run build` before any commit. Fixing a b
 - **Don't invent anything on the resume.** The editing experience is "2022 – Present, part-time" with no months and no made-up metrics. Jason said dates can be filled in later.
 - **No fake visitor comments.** Each reel has one pinned comment from Jason instead, a short case study. These are drafts and Jason edits them.
 - **Comments:** anyone can comment under a name they choose, or anonymously under a generated name like "APlayfulCat" (An/A + Adjective + Animal). Links, English and Filipino profanity (including spaced and leetspeak spellings), and the names "Jason Ereso" and "@jasonereso" are rejected. The limits are 5 comments per 10 minutes per IP hash and 60 likes per minute. Ordinary phrases like "Hayop sa galing" and "leche flan" must still get through, and there are tests for that.
-- **Feed order:** the real estate reels lead the feed (`real-estate-highlights`, `modern-home-walkthrough`, `property-tour`, `rc-north-pad-villas`), at Jason's request, to target real estate editing roles. Keep them first unless he says otherwise.
+- **Feed order:** the real estate reels lead the feed, in this order: `real-estate-highlights`, `modern-home-walkthrough`, `property-tour`, `rc-north-pad-villas`. This is at Jason's request, to target real estate editing roles. `real-estate-highlights` (the reel that opens on Jason's name) always comes first, and a test in `src/lib/reels.test.ts` enforces this. Add new reels after it, and keep the real estate group first unless he says otherwise.
 - **Parked reels:** 16 reels are hidden for now in `content/reels.parked.json` (see HANDOFF). Remind Jason to bring them back; don't delete their Blob files.
-- **Feed order:** `real-estate-highlights` (the reel that opens on Jason's name) always comes first. Add new reels after it. A test in `src/lib/reels.test.ts` enforces this.
 - **Reel gestures:** tap toggles sound (as on Instagram), double-tap likes, and press-and-hold pauses.
 - **Design:** dark plum and paper with a marigold accent (`#17141f`, `#221d2c`, `#2e2839`, `#f3eee6`, `#9c93a8`, `#f5b82e`). Jason asked for no AI-slop UI or fonts, so keep that direction and don't add generic gradients, card grids or default fonts.
 - **Resume skills** must match the tools he uses: Premiere Pro, After Effects, CapCut, Photoshop, Canva, Meta Ads, Higgsfield, HeyGen, ElevenLabs and Google Flow.
