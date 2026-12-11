@@ -24,12 +24,28 @@
     "pinned": "Agent-hosted property tour edited for vertical: the agent talks, the edit shows what he is pointing at."
   },
   {
+    "slug": "real-estate-montage",
+    "brand": "Real Estate",
+    "title": "Real Estate Montage",
+    "category": "travel",
+    "caption": "Vertical property montage.",
+    "pinned": "Property montage edited for vertical."
+  },
+  {
     "slug": "rc-north-pad-villas",
     "brand": "R&C North Pad",
     "title": "2 Villa Options",
     "category": "travel",
     "caption": "Two villas, one getaway. Side-by-side tour for R&C North Pad.",
     "pinned": "Property walkthrough for R&C North Pad comparing their two villa options, so guests can choose before they message."
+  },
+  {
+    "slug": "cinematic-real-estate",
+    "brand": "Real Estate",
+    "title": "Cinematic Real Estate",
+    "category": "travel",
+    "caption": "Cinematic real estate film, Sony FX3 footage.",
+    "pinned": "A widescreen real estate film shot on a Sony FX3, cut to music."
   },
   {
     "slug": "yumchi-saan-mo-nabili",
@@ -286,5 +302,133 @@
     "category": "ugc",
     "caption": "UGC ad for Ureshii Gluta, script 8.",
     "pinned": "Script 8 for Ureshii Gluta, a different hook on the same product for testing."
+  },
+  {
+    "slug": "madlocal-test",
+    "brand": "MadLocal",
+    "title": "Editing Test",
+    "category": "ads",
+    "caption": "Editing test for MadLocal, widescreen.",
+    "pinned": "A widescreen editing test for MadLocal."
+  },
+  {
+    "slug": "ai-sample-1",
+    "brand": "AI Production",
+    "title": "AI Sample 1",
+    "category": "ai",
+    "caption": "AI-generated ad.",
+    "pinned": "Produced with AI generation tools, then edited for pacing and sound like any other spot."
+  },
+  {
+    "slug": "ai-sample-2",
+    "brand": "AI Production",
+    "title": "AI Sample 2",
+    "category": "ai",
+    "caption": "AI-generated health explainer.",
+    "pinned": "AI-generated visuals and voice, assembled and paced by hand into a longer explainer."
+  },
+  {
+    "slug": "ai-sample-3",
+    "brand": "AI Production",
+    "title": "AI Sample 3",
+    "category": "ai",
+    "caption": "AI-generated ad.",
+    "pinned": "AI-generated visuals with a real edit on top: hook, rhythm, captions, sound."
+  },
+  {
+    "slug": "ecom-sample-2",
+    "brand": "E-commerce",
+    "title": "Performing Ad 2",
+    "category": "ads",
+    "caption": "E-commerce ad.",
+    "pinned": "From my set of e-commerce ads. Short, hook-first, captioned for sound-off viewing."
+  },
+  {
+    "slug": "ecom-sample-3",
+    "brand": "E-commerce",
+    "title": "Performing Ad 3",
+    "category": "ads",
+    "caption": "E-commerce ad.",
+    "pinned": "20 seconds, one product, one reason to tap."
+  },
+  {
+    "slug": "ecom-sample-4",
+    "brand": "E-commerce",
+    "title": "Performing Ad 4",
+    "category": "ads",
+    "caption": "E-commerce ad.",
+    "pinned": "E-commerce ad from the performing set."
+  },
+  {
+    "slug": "ecom-sample-7",
+    "brand": "E-commerce",
+    "title": "Performing Ad 7",
+    "category": "ads",
+    "caption": "E-commerce ad.",
+    "pinned": "A longer e-commerce spot that walks through the product's features."
+  },
+  {
+    "slug": "ecom-sample-8",
+    "brand": "E-commerce",
+    "title": "Performing Ad 8",
+    "category": "ads",
+    "caption": "E-commerce ad.",
+    "pinned": "E-commerce ad from the performing set."
+  },
+  {
+    "slug": "talking-head-1",
+    "brand": "Talking Head",
+    "title": "Talking Head 1",
+    "category": "talking-head",
+    "caption": "Talking-head short.",
+    "pinned": "Talking-head edit: jump cuts, captions and punch-ins to keep a single speaker moving."
+  },
+  {
+    "slug": "talking-head-2",
+    "brand": "Talking Head",
+    "title": "Talking Head 2",
+    "category": "talking-head",
+    "caption": "Talking-head short.",
+    "pinned": "Talking-head short with motion captions."
+  },
+  {
+    "slug": "talking-head-3",
+    "brand": "Talking Head",
+    "title": "Talking Head 3",
+    "category": "talking-head",
+    "caption": "Talking-head short.",
+    "pinned": "A longer talking-head piece, trimmed to hold attention past the first minute."
+  },
+  {
+    "slug": "talking-head-4",
+    "brand": "Talking Head",
+    "title": "Talking Head 4",
+    "category": "talking-head",
+    "caption": "Talking-head short.",
+    "pinned": "16 seconds. Talking-head short."
+  },
+  {
+    "slug": "talking-head-6",
+    "brand": "Talking Head",
+    "title": "Talking Head 6",
+    "category": "talking-head",
+    "caption": "Talking-head short.",
+    "pinned": "Talking-head short."
+  },
+  {
+    "slug": "talking-head-7",
+    "brand": "Talking Head",
+    "title": "Talking Head 7",
+    "category": "talking-head",
+    "caption": "Talking-head short.",
+    "pinned": "Talking-head short."
+  },
+  {
+    "slug": "talking-head-short-5",
+    "brand": "Talking Head",
+    "title": "Short Form 5",
+    "category": "talking-head",
+    "caption": "Short-form talking head.",
+    "pinned": "Short-form talking head."
   }
 ]
